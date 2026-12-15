@@ -1,0 +1,168 @@
+.rm {
+  width: min(880px, calc(100vw - 24px));
+  max-width: none;
+  height: min(100dvh - 24px, 1100px);
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 1px solid rgba(239, 231, 216, 0.14);
+  border-radius: 20px;
+  background: #0b1120;
+  color: var(--ink);
+  box-shadow: 0 40px 120px -30px rgba(0, 0, 0, 0.8);
+  overflow: hidden;
+}
+.rm::backdrop {
+  background: rgba(5, 8, 16, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.rm[open] {
+  animation: rm-in 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.rm[open]::backdrop {
+  animation: rm-fade 0.35s ease-out;
+}
+@keyframes rm-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+}
+@keyframes rm-fade {
+  from {
+    opacity: 0;
+  }
+}
+.rm-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.rm-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px 12px 22px;
+  border-bottom: 1px solid rgba(239, 231, 216, 0.1);
+}
+.rm-bar h2 {
+  margin: 0;
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 22px;
+}
+.rm-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.rm-btn,
+.rm-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 38px;
+  border: 1px solid rgba(239, 231, 216, 0.2);
+  border-radius: 999px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.3s,
+    color 0.3s,
+    border-color 0.3s;
+}
+.rm-btn {
+  padding: 0 16px 0 14px;
+}
+.rm-close {
+  width: 38px;
+}
+.rm-btn svg,
+.rm-close svg {
+  width: 17px;
+  height: 17px;
+}
+.rm-zoom {
+  display: flex;
+  gap: 6px;
+  margin-right: 4px;
+}
+.rm-close:disabled {
+  opacity: 0.35;
+  cursor: default;
+  pointer-events: none;
+}
+.rm-btn:hover,
+.rm-close:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--night);
+}
+.rm-btn:focus-visible,
+.rm-close:focus-visible,
+.rm-scroll:focus-visible,
+.rm-hit:focus-visible {
+  outline: 2px solid var(--warm-hi);
+  outline-offset: 2px;
+}
+.rm-scroll {
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: clamp(10px, 2.5vw, 28px);
+  background: radial-gradient(120% 60% at 50% 0%, rgba(255, 196, 128, 0.06), transparent 60%), #0b1120;
+}
+.rm-page {
+  position: relative;
+  width: calc(100% * var(--rm-zoom, 1));
+  margin: 0 auto;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 20px 60px -20px rgba(0, 0, 0, 0.7);
+}
+.rm-page + .rm-page {
+  margin-top: 20px;
+}
+.rm-page img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.rm-hit {
+  position: absolute;
+  border-radius: 3px;
+}
+.rm-hit:hover {
+  background: rgba(255, 196, 128, 0.25);
+}
+@media (max-width: 520px) {
+  .rm {
+    width: 100vw;
+    height: 100dvh;
+    border-radius: 0;
+    border: 0;
+  }
+  .rm-btn span {
+    display: none;
+  }
+  .rm-btn {
+    width: 38px;
+    padding: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rm[open],
+  .rm[open]::backdrop {
+    animation: none;
+  }
+}

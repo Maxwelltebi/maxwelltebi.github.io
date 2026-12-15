@@ -1,0 +1,376 @@
+/* Experience: a short timeline on the same night. */
+
+.xp {
+  background:
+    radial-gradient(60% 36% at 12% 30%, rgba(255, 196, 128, 0.045), transparent 70%),
+    linear-gradient(to bottom, #0b1222 0, var(--night) 45%, #0a1020 100%);
+}
+.xp-stars {
+  transform: scaleX(-1);
+  opacity: 0.4;
+}
+
+.xp-list {
+  display: grid;
+  gap: clamp(64px, 8vw, 120px);
+}
+
+.xp-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+  gap: 24px clamp(32px, 5vw, 80px);
+}
+
+/* left column: when and where, held in place while the entry scrolls */
+.xp-when {
+  align-self: start;
+  position: sticky;
+  top: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 6px;
+}
+.xp-kind {
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--warm);
+}
+.xp-date {
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-style: italic;
+  font-size: clamp(22px, 2vw, 28px);
+  line-height: 1.15;
+  color: var(--ink);
+  font-variation-settings: "opsz" 72, "SOFT" 30, "WONK" 0;
+}
+.xp-where {
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+/* right column, with the timeline's thread and a lit node */
+.xp-main {
+  position: relative;
+  min-width: 0;
+  padding-left: clamp(28px, 3vw, 44px);
+  border-left: 1px solid rgba(239, 231, 216, 0.12);
+}
+.xp-node {
+  position: absolute;
+  left: -5px;
+  top: 10px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--warm);
+  box-shadow: 0 0 0 4px rgba(255, 201, 138, 0.12), 0 0 18px 2px rgba(255, 190, 110, 0.45);
+}
+.xp-role {
+  margin: 0 0 0.5em;
+  font-size: clamp(14px, 1.1vw, 16px);
+  font-weight: 500;
+  color: var(--ink-bright);
+}
+.xp-org {
+  margin: 0;
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-style: italic;
+  font-weight: 360;
+  font-size: clamp(40px, 4.8vw, 72px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variation-settings: "opsz" 144, "SOFT" 20, "WONK" 1;
+}
+.xp-lede {
+  max-width: 60ch;
+  margin: 0.9em 0 0;
+  font-size: clamp(15px, 1.2vw, 18px);
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+/* ---------- the before → after bar ---------- */
+
+.xp-meter {
+  margin: clamp(30px, 3vw, 44px) 0 0;
+  padding: clamp(20px, 2vw, 28px);
+  border: 1px solid rgba(239, 231, 216, 0.12);
+  border-radius: 16px;
+  background:
+    radial-gradient(80% 120% at 100% 0%, rgba(255, 196, 128, 0.07), transparent 60%),
+    rgba(239, 231, 216, 0.02);
+}
+.xp-meter-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-bright);
+}
+.xp-meter-nums {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5em;
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-style: italic;
+  font-variation-settings: "opsz" 144, "SOFT" 60, "WONK" 0;
+}
+.xp-meter-nums > span[aria-hidden] {
+  font-family: var(--font-manrope), sans-serif;
+  font-style: normal;
+  color: var(--ink-soft);
+}
+.xp-before {
+  font-size: clamp(22px, 2vw, 30px);
+  color: rgba(239, 231, 216, 0.45);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+.xp-after {
+  font-size: clamp(40px, 4.4vw, 64px);
+  line-height: 1;
+  color: var(--warm-hi);
+}
+.xp-track {
+  position: relative;
+  height: 10px;
+  margin-top: 18px;
+  border-radius: 999px;
+  background: rgba(239, 231, 216, 0.08);
+}
+.xp-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--to);
+  border-radius: inherit;
+  background: linear-gradient(90deg, rgba(255, 196, 128, 0.35), var(--warm) 60%, var(--warm-hi));
+  box-shadow: 0 0 18px rgba(255, 190, 110, 0.45);
+}
+.xp-mark {
+  position: absolute;
+  left: var(--from);
+  top: -5px;
+  bottom: -5px;
+  width: 2px;
+  margin-left: -1px;
+  border-radius: 2px;
+  background: rgba(239, 231, 216, 0.55);
+}
+.xp-meter-note {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+/* the bar starts at the old value and fills to the new one as it scrolls in */
+.xp [data-reveal="on"] .xp-meter .xp-fill {
+  width: var(--from);
+  transition: width 1.6s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--d, 0s) + 0.45s);
+}
+.xp [data-reveal="on"] .xp-meter[data-in="true"] .xp-fill {
+  width: var(--to);
+}
+
+/* ---------- smaller numbers ---------- */
+
+.xp-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px clamp(20px, 2.4vw, 36px);
+  margin: clamp(26px, 2.6vw, 36px) 0 0;
+}
+.xp-metrics div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(239, 231, 216, 0.1);
+}
+.xp-metrics dd {
+  margin: 0;
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-style: italic;
+  font-weight: 380;
+  font-size: clamp(30px, 2.8vw, 42px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--warm-hi);
+  font-variation-settings: "opsz" 144, "SOFT" 60, "WONK" 0;
+}
+.xp-metrics dt {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.xp-points {
+  margin-top: clamp(24px, 2.4vw, 32px);
+}
+
+/* ---------- the degree ---------- */
+
+.xp-school-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+}
+.xp-gpa {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+}
+.xp-gpa-num {
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-style: italic;
+  font-size: clamp(40px, 4vw, 60px);
+  line-height: 1;
+  color: var(--warm-hi);
+  font-variation-settings: "opsz" 144, "SOFT" 60, "WONK" 0;
+}
+.xp-gpa-label {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.xp-sub {
+  margin: clamp(32px, 3.4vw, 48px) 0 14px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.xp-honors {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.xp-honors li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px 20px 22px;
+  border: 1px solid rgba(239, 231, 216, 0.12);
+  border-radius: 16px;
+  background: rgba(239, 231, 216, 0.025);
+  transition: border-color 0.5s var(--sx-ease), background-color 0.5s var(--sx-ease);
+}
+.xp-honors li:hover {
+  border-color: rgba(255, 201, 138, 0.35);
+  background: rgba(255, 196, 128, 0.04);
+}
+.xp-honors svg {
+  width: 18px;
+  height: 18px;
+  margin-bottom: 8px;
+  fill: var(--warm);
+  filter: drop-shadow(0 0 8px rgba(255, 190, 110, 0.5));
+}
+.xp-honor-title {
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-style: italic;
+  font-size: clamp(22px, 1.9vw, 27px);
+  line-height: 1.1;
+  color: var(--ink);
+  font-variation-settings: "opsz" 72, "SOFT" 30, "WONK" 0;
+}
+.xp-honor-detail {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+.xp-two {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: 0 clamp(28px, 4vw, 64px);
+}
+.xp-lead {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.xp-lead strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+.xp-lead span {
+  color: var(--ink-soft);
+}
+.xp-course {
+  margin-top: 0;
+}
+
+/* ---------- narrow screens ---------- */
+
+@media (max-width: 899px) {
+  .xp-entry {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .xp-when {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 14px;
+  }
+  .xp-kind {
+    width: 100%;
+    margin-bottom: 2px;
+  }
+  .xp-honors {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .xp-two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 560px) {
+  .xp-main {
+    padding-left: 20px;
+  }
+  .xp-metrics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .xp-metrics div {
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    align-items: baseline;
+    gap: 14px;
+  }
+  .xp-metrics dd {
+    flex: none;
+    min-width: 3.2em;
+    font-size: 30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xp [data-reveal="on"] .xp-meter .xp-fill {
+    width: var(--to);
+    transition: none;
+  }
+  .xp-honors li {
+    transition: none;
+  }
+}

@@ -1,0 +1,47 @@
+{
+ "pages": [
+  {
+   "src": "/resume/page-1.webp",
+   "width": 1592,
+   "height": 2060,
+   "links": [
+    {
+     "href": "https://github.com/uber/piranha/pull/788",
+     "x": 87.223,
+     "y": 63.248,
+     "w": 6.012,
+     "h": 1.797
+    },
+    {
+     "href": "https://hack.ciren.network",
+     "x": 80.189,
+     "y": 69.424,
+     "w": 13.046,
+     "h": 1.797
+    },
+    {
+     "href": "https://github.com/Maxwelltebi/netflix-pre-loading",
+     "x": 87.638,
+     "y": 79.123,
+     "w": 5.597,
+     "h": 1.797
+    },
+    {
+     "href": "mailto:maxwelltebi2@gmail.com",
+     "x": 38.395,
+     "y": 6.453,
+     "w": 16.293,
+     "h": 1.321
+    },
+    {
+     "href": "https://github.com/Maxwelltebi",
+     "x": 57.13,
+     "y": 6.453,
+     "w": 15.598,
+     "h": 1.321
+    }
+   ]
+  }
+ ],
+ "text": "Maxwell Tebi\nEducation\nLivingstone College\nMay 2029\nB.S. Computer Science & Math | GPA: 4.0/4.0\nSalisbury, NC\nHonors: Best Research Project (out of 49 teams), AUCC Data Science Initiative; Finalist, codeLinc Hackathon;\n3rd Place Winner, Claude Builder Hackathon\nLeadership: Technical Programs Director, AWS Builder group, Livingstone College\nRelevant Coursework: Data Structures & Algorithms, OOP, Database Systems, Software Engineering, Discrete Math\nTechnical Skills\nLanguages: Python, Go, TypeScript, Rust, SQL, Bash, HTML/CSS\nFrameworks: FastAPI, React, Next.js, Expo, Django, pytest, Vitest\nInfra & Tools: PostgreSQL, Supabase, Docker, GitHub Actions, Vercel, Linux, Git, Amazon SES\nConcepts: Concurrency, WebSocket APIs, Database Design, CI/CD, Automated Testing, LLM Agents\nExperience\nChronosphere\nMay 2025 – Jul 2025\nSoftware Engineer Intern\nRemote\n• Built a Go/Python testing system that 3 teams required every AI agent change to pass before merging\n• Raised the agent’s root-cause accuracy from 38% to 93% by fixing how it scheduled tool calls, backed by regression tests\n• Proved the tests catch real problems by removing one tool from the agent and measuring a 54-point accuracy drop\n• Achieved 0 data leaks across all runs by isolating the agent so it could only see data that existed at the time of each incident\n• Cut a full test run to 1.4 min with parallel runs and caching, and blocked regressions on every PR with GitHub Actions\nCRA UR2PhD Program\nSep 2026 – Dec 2026\nUndergraduate Machine Learning Researcher (Hybrid)\nMentors: Dr. Obafemi Balogun, Dr. Kamlesh Kumar Dubey\n• Led a 3-person team to build an AI-text detector that says 'Undetermined' instead of guessing, cutting false accusations of human\nwriters by 89%, from 11% to 1.2%\n• Designed a method that combines 4 detectors’ scores and says 'Undetermined' only when they disagree or lack evidence\n• Raised detection accuracy (macro-F1) from 0.91 to 0.96 by combining 4 detectors, answering 'Undetermined' on only 8% of texts\n• Fine-tuned a ModernBERT model on 80K human and AI texts from 6 LLMs, scoring 0.97 AUROC on LLMs it never saw in training\nOpen Source Contributions & Projects\nPiranha (Uber) | Contributor | Rust, tree-sitter\nPR #788\n• Added Method, Class and File scopes to Uber’s Rust refactoring engine (issue #784) to unblock TypeScript refactoring rules\n• Fixed a quoting bug that broke TypeScript and Java refactors, and replaced a confusing crash with a clear error message\nHackXperience | Next.js, TypeScript, Node.js, Supabase (Postgres), Expo, Docker, Amazon SES\nhack.ciren.network\n• Launched CIReN’s hackathon platform (web + Android) serving 600+ users across 93 teams at $0/month\n• Built web and Android apps that run applications, team formation, QR check-in, submissions and rubric judging\n• Implemented a submission cutoff that freezes all 93 registered teams’ submissions exactly at the deadline, with zero late edits\n• Made judging fair across 11 judges by blocking duplicate scores, keeping a log no one can edit and adjusting for strict judges\nPredictive Video Pre-loading Engine | Python, FastAPI, WebSockets, TypeScript, React\nGitHub\n• Built a Python engine that decides each night which videos each city’s server should store, based on recent views and new releases\n• Raised edge hit rate 19% and cut average start time 15% versus static placement across 100K modeled plays\n• Routed each play to the nearest server with a free stream, so a busy or missing server never blocks playback\n• Built a live React and TypeScript dashboard, fed by a FastAPI service, that shows every play and miss, covered by 26 automated tests\nSalisbury, NC  |  maxwelltebi2@gmail.com  |  github.com/Maxwelltebi\n"
+}

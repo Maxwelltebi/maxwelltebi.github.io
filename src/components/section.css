@@ -1,0 +1,163 @@
+/*
+ * Shared by every section after the hero: the night continues (same ink, warm light, Fraunces italic and
+ * Manrope), with a sparse star field, one header pattern and the same scroll reveal.
+ */
+
+.sx {
+  --sx-px: clamp(20px, 3.6vw, 60px);
+  --sx-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  /* clip, not hidden: hidden would make the section a scroll container and break sticky columns */
+  overflow: clip;
+  padding: clamp(88px, 11vw, 168px) 0 clamp(96px, 12vw, 180px);
+  color: var(--ink);
+}
+.sx *,
+.sx *::before,
+.sx *::after {
+  box-sizing: border-box;
+}
+.sx :focus-visible {
+  outline: 2px solid var(--warm-hi);
+  outline-offset: 3px;
+}
+
+.sx-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.55;
+  background-image:
+    radial-gradient(1px 1px at 12% 6%, rgba(239, 231, 216, 0.7), transparent 60%),
+    radial-gradient(1px 1px at 33% 14%, rgba(239, 231, 216, 0.5), transparent 60%),
+    radial-gradient(1.4px 1.4px at 58% 4%, rgba(239, 231, 216, 0.8), transparent 60%),
+    radial-gradient(1px 1px at 77% 11%, rgba(239, 231, 216, 0.45), transparent 60%),
+    radial-gradient(1px 1px at 91% 3%, rgba(239, 231, 216, 0.6), transparent 60%),
+    radial-gradient(1px 1px at 6% 38%, rgba(239, 231, 216, 0.35), transparent 60%),
+    radial-gradient(1.2px 1.2px at 47% 30%, rgba(239, 231, 216, 0.4), transparent 60%),
+    radial-gradient(1px 1px at 96% 46%, rgba(239, 231, 216, 0.35), transparent 60%),
+    radial-gradient(1px 1px at 22% 71%, rgba(239, 231, 216, 0.3), transparent 60%),
+    radial-gradient(1px 1px at 68% 84%, rgba(239, 231, 216, 0.3), transparent 60%);
+}
+
+.sx-inner {
+  position: relative;
+  width: min(1320px, 100%);
+  margin: 0 auto;
+  padding: 0 var(--sx-px);
+}
+
+/* ---------- header ---------- */
+
+.sx-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 36ch);
+  align-items: end;
+  gap: 24px clamp(32px, 6vw, 96px);
+  margin-bottom: clamp(56px, 8vw, 120px);
+}
+.sx-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8em;
+  margin: 0 0 0.9em;
+  font-size: clamp(13px, 1.1vw, 16px);
+  font-weight: 500;
+  color: var(--ink-bright);
+}
+.sx-eyebrow::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: var(--warm);
+}
+.sx-heading {
+  margin: 0;
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-style: italic;
+  font-weight: 340;
+  font-size: clamp(48px, 8vw, 120px);
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 1;
+}
+.sx-intro {
+  margin: 0;
+  padding-bottom: 0.6em;
+  font-size: clamp(15px, 1.2vw, 17.5px);
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+@media (max-width: 999px) {
+  .sx-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- small shared pieces ---------- */
+
+.sx-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12.5px;
+  color: var(--ink-bright);
+}
+.sx-tags > li,
+.sx-tags > span:not(.sr-only) {
+  padding: 5px 11px;
+  border: 1px solid rgba(239, 231, 216, 0.14);
+  border-radius: 999px;
+  background: rgba(239, 231, 216, 0.03);
+  line-height: 1.2;
+}
+.sx-dashes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink-bright);
+}
+.sx-dashes li {
+  position: relative;
+  padding-left: 22px;
+}
+.sx-dashes li + li {
+  margin-top: 10px;
+}
+.sx-dashes li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.78em;
+  width: 10px;
+  height: 1px;
+  background: var(--warm);
+}
+
+/* ---------- reveal (RevealScope sets data-reveal="on" once it runs) ---------- */
+
+.sx [data-reveal="on"] [data-reveal] {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.9s var(--sx-ease) var(--d, 0s),
+    transform 1.1s var(--sx-ease) var(--d, 0s);
+}
+.sx [data-reveal="on"] [data-reveal][data-in="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sx [data-reveal="on"] [data-reveal] {
+    opacity: 1;
+    transform: none !important;
+    transition: none;
+  }
+}

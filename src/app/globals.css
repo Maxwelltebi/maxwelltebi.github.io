@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+/* Site palette: the night scene of the hero sets it for every section */
+:root {
+  --night: #0e1526;
+  --night-deep: #070a14;
+  --ink: #efe7d8;
+  --ink-soft: rgba(239, 231, 216, 0.74);
+  --ink-bright: rgba(239, 231, 216, 0.88);
+  --warm: #ffc98a;
+  --warm-hi: #ffd9a6;
+}
+
+@theme inline {
+  --color-night: var(--night);
+  --color-ink: var(--ink);
+  --color-warm: var(--warm);
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
+}
+
+html {
+  background: var(--night);
+  color: var(--ink);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
