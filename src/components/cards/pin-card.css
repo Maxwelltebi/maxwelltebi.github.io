@@ -1,0 +1,275 @@
+/*
+ * Pin card: the pinned "how it works" card in its dark-mode colours, value for value (Tailwind v4 palette):
+ * frame neutral-900 with a neutral-800 border, 8px padding, 25px corners; a 32px pushpin in the card's -400
+ * colour; a panel tinted -500/10 with a -500/20 border, 15px corners and padding; a handwritten 36px number,
+ * a 24px semibold title and a 14px/20px description. Hover lifts it to scale 1.05 over the others.
+ * Opening animates the panel's height with grid rows (0fr → 1fr), so no measuring is needed.
+ */
+
+.pc {
+  --pc-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --pc-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  color: oklch(97% 0 0);
+}
+.pc[data-theme="orange"] {
+  --pc-text: oklch(75% 0.183 55.934);
+  --pc-bg: oklch(70.5% 0.213 47.604 / 0.1);
+  --pc-border: oklch(70.5% 0.213 47.604 / 0.2);
+}
+.pc[data-theme="blue"] {
+  --pc-text: oklch(70.7% 0.165 254.624);
+  --pc-bg: oklch(62.3% 0.214 259.815 / 0.1);
+  --pc-border: oklch(62.3% 0.214 259.815 / 0.2);
+}
+.pc[data-theme="purple"] {
+  --pc-text: oklch(71.4% 0.203 305.504);
+  --pc-bg: oklch(62.7% 0.265 303.9 / 0.1);
+  --pc-border: oklch(62.7% 0.265 303.9 / 0.2);
+}
+
+.pc-frame {
+  padding: 8px;
+  border-radius: 25px;
+  background: oklch(20.5% 0 0);
+  border: 1px solid oklch(26.9% 0 0);
+  transition: transform 0.3s var(--pc-ease);
+}
+@media (hover: hover) {
+  .pc:hover {
+    z-index: 30 !important;
+  }
+  .pc:not([data-open]) .pc-frame:hover {
+    transform: scale(1.05);
+  }
+}
+
+.pc-pin {
+  display: block;
+  width: 32px;
+  height: 32px;
+  margin: 0 auto 24px;
+  color: var(--pc-text);
+}
+
+.pc-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 15px;
+  border-radius: 15px;
+  background: var(--pc-bg);
+  border: 1px solid var(--pc-border);
+}
+
+/* ---------- the header button ---------- */
+
+.pc-h {
+  margin: 0;
+  font: inherit;
+}
+.pc-toggle {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.pc-toggle:focus-visible {
+  outline: 2px solid var(--warm-hi);
+  outline-offset: 6px;
+  border-radius: 8px;
+}
+.pc-head {
+  display: flex;
+  flex-direction: column;
+}
+/* open / close, in the number's row */
+.pc-plus {
+  position: absolute;
+  right: 0;
+  top: 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--pc-border);
+  color: var(--pc-text);
+  transition:
+    transform 0.4s var(--pc-ease-out),
+    background-color 0.3s ease;
+}
+.pc-plus svg {
+  width: 15px;
+  height: 15px;
+}
+.pc-toggle:hover .pc-plus {
+  background-color: var(--pc-bg);
+}
+.pc[data-open] .pc-plus {
+  transform: rotate(45deg);
+}
+
+/* the three lines a header is made of, as on the original card */
+.pc-num {
+  display: block;
+  margin-bottom: 20px;
+  font-family: "Comic Sans MS", "Chalkboard SE", sans-serif;
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+  color: var(--pc-text);
+}
+.pc-title {
+  display: block;
+  margin-bottom: 10px;
+  padding-right: 44px;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1;
+  color: oklch(97% 0 0);
+}
+.pc-desc {
+  display: block;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  letter-spacing: -0.025em;
+  color: oklch(70.8% 0 0);
+}
+.pc-desc + .pc-desc {
+  margin-top: 6px;
+}
+
+/* ---------- the part that opens ---------- */
+
+.pc-more {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.5s var(--pc-ease-out);
+}
+.pc[data-open] .pc-more {
+  grid-template-rows: 1fr;
+}
+.pc-more-in {
+  min-height: 0;
+  overflow: hidden;
+}
+.pc-body {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--pc-border);
+  opacity: 0;
+  transform: translateY(-8px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.4s var(--pc-ease-out);
+}
+.pc[data-open] .pc-body {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.12s;
+}
+.pc-body > :last-child {
+  margin-bottom: 0;
+}
+
+.pc-text {
+  margin: 0 0 16px;
+  font-size: 0.875rem;
+  line-height: 1.4rem;
+  color: oklch(87% 0 0);
+}
+.pc-label {
+  margin: 0 0 8px;
+  font-size: 0.8rem;
+  color: oklch(70.8% 0 0);
+}
+.pc-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: 14px 20px;
+  margin: 0 0 16px;
+}
+.pc-metrics div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 2px;
+}
+.pc-metrics dt {
+  font-size: 0.75rem;
+  line-height: 1.1rem;
+  color: oklch(70.8% 0 0);
+}
+.pc-metrics dd {
+  margin: 0;
+  font-family: "Comic Sans MS", "Chalkboard SE", sans-serif;
+  font-size: 1.6rem;
+  line-height: 1.2;
+  color: var(--pc-text);
+}
+.pc-body .sx-dashes {
+  margin-bottom: 16px;
+  font-size: 0.875rem;
+}
+.pc-body .sx-dashes li::before {
+  background: var(--pc-text);
+}
+.pc-body .sx-tags {
+  margin: 0 0 16px;
+}
+.pc-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.pc-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid var(--pc-border);
+  color: oklch(97% 0 0);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+}
+.pc-links a:first-child {
+  background: oklch(97% 0 0);
+  border-color: oklch(97% 0 0);
+  color: oklch(20.5% 0 0);
+}
+.pc-links a:hover {
+  background: var(--pc-bg);
+}
+.pc-links a:first-child:hover {
+  background: var(--warm-hi);
+  border-color: var(--warm-hi);
+}
+.pc-links a:focus-visible {
+  outline: 2px solid var(--warm-hi);
+  outline-offset: 3px;
+}
+.pc-links svg {
+  width: 15px;
+  height: 15px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pc-frame,
+  .pc-more,
+  .pc-body,
+  .pc-plus {
+    transition: none;
+  }
+}

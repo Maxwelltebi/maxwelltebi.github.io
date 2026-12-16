@@ -2,16 +2,16 @@ import type { CSSProperties } from "react";
 import { experience } from "@/config/experience";
 import { RevealScope } from "@/components/RevealScope";
 import { RevealFallback, SectionHeader } from "@/components/SectionHeader";
-import { StarCard, type StarTheme } from "@/components/cards/StarCard";
+import { PinCard, type CardTheme } from "@/components/cards/PinCard";
 import "./experience.css";
 
 /**
- * Experience: one star card per role, side by side, their stars joined by the same marching line as the
- * projects. Closed, a card says who, when and what; open, it shows the headline result (as a comet-tailed
- * meter where it is a percentage), the numbers, what I did and the stack.
+ * Experience: one pinned card per role, side by side, their pins joined by the same marching dashed line as
+ * the projects. Closed, a card says who, when and what; open, it shows the headline result (as a meter where
+ * it is a percentage), the numbers, what I did and the stack.
  */
 
-const THEMES: StarTheme[] = ["amber", "moon", "nebula"];
+const THEMES: CardTheme[] = ["orange", "blue", "purple"];
 
 export default function Experience() {
   return (
@@ -25,22 +25,22 @@ export default function Experience() {
             <path d="M0 1 L100 1" />
           </svg>
           {experience.jobs.map((j, i) => (
-            <StarCard
+            <PinCard
               key={j.id}
               theme={THEMES[i % THEMES.length]}
               reveal={0.1 + i * 0.12}
               header={
                 <>
-                  <span className="sc-kicker">
-                    {j.when} · {j.where}
+                  <span className="pc-num">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="pc-title">{j.org}</span>
+                  <span className="pc-desc">
+                    {j.role} · {j.when} · {j.where}
                   </span>
-                  <span className="sc-serif">{j.org}</span>
-                  <span className="sc-role">{j.role}</span>
-                  <span className="sc-sub">{j.lede}</span>
+                  <span className="pc-desc">{j.lede}</span>
                 </>
               }
             >
-              <p className="sc-label">{j.meter.label}</p>
+              <p className="pc-label">{j.meter.label}</p>
               <p className="xp-meter-nums">
                 <span className="xp-from">{j.meter.from}</span> → <span className="xp-to">{j.meter.to}</span>
               </p>
@@ -58,7 +58,7 @@ export default function Experience() {
               ) : null}
               {j.meter.note ? <p className="xp-note">{j.meter.note}</p> : null}
 
-              <dl className="sc-metrics">
+              <dl className="pc-metrics">
                 {j.metrics.map((m) => (
                   <div key={m.label}>
                     <dt>{m.label}</dt>
@@ -76,7 +76,7 @@ export default function Experience() {
                   <span key={t}>{t}</span>
                 ))}
               </p>
-            </StarCard>
+            </PinCard>
           ))}
         </div>
       </RevealScope>

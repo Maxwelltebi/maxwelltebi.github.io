@@ -1,6 +1,7 @@
 /*
- * Projects: star cards pinned at a tilt on a board, joined by a marching dashed line (the constellation).
- * The open card straightens and widens around its own star; the board grows to hold it.
+ * Projects: the "how it works" board. From 768px up, cards sit at fixed spots, tilted ±8°, over a marching
+ * dashed path (neutral-700, 2px, dashes 8 6, one loop every 3s). The open card straightens and widens about
+ * its centre; the board grows to hold it. Below 768px the cards stack, 32px apart.
  */
 
 /* the three card sections sit closer together than the old full-height sections */
@@ -11,47 +12,71 @@
 .pj-board {
   position: relative;
   max-width: 1000px;
-  height: var(--h, 860px);
   margin: 0 auto;
-  transition: height 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
 }
 
 .pj-path {
-  position: absolute;
-  left: 0;
-  top: 0;
-  overflow: visible;
-  pointer-events: none;
-}
-.pj-path path {
-  fill: none;
-  stroke: rgba(239, 231, 216, 0.34);
-  stroke-width: 1.6px;
-  stroke-dasharray: 8 6;
-  stroke-linecap: round;
-  animation: pj-march 3s linear infinite;
-}
-@keyframes pj-march {
-  to {
-    stroke-dashoffset: -140;
-  }
+  display: none;
 }
 
 .pj-card {
-  position: absolute;
-  left: clamp(0px, var(--x), calc(100% - 300px));
-  top: var(--y);
-  width: 300px;
-  transform: rotate(var(--r));
+  width: 100%;
+  transform: rotate(var(--rotate));
   transition:
     transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
     width 0.5s cubic-bezier(0.22, 1, 0.36, 1),
     left 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .pj-card[data-open] {
-  left: clamp(0px, calc(var(--x) - 70px), calc(100% - 440px));
-  width: 440px;
   transform: none;
+}
+
+@media (min-width: 768px) {
+  .pj-board {
+    display: block;
+    height: var(--board-h, 800px);
+    transition: height 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .pj-path {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: block;
+    width: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .pj-card {
+    position: absolute;
+    left: var(--left);
+    top: var(--top);
+    width: 280px;
+  }
+  .pj-card[data-open] {
+    left: clamp(0px, calc(var(--left) - 80px), calc(100% - 440px));
+    width: 440px;
+  }
+}
+
+.pj-path path {
+  fill: none;
+  stroke: oklch(37.1% 0 0);
+  stroke-width: 2px;
+  stroke-dasharray: 8 6;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  animation: pj-march 3s linear infinite;
+}
+@keyframes pj-march {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -140;
+  }
 }
 
 /* inside an open card */
@@ -59,7 +84,7 @@
   margin-bottom: 16px;
   overflow: hidden;
   border-radius: 10px;
-  border: 1px solid rgba(239, 231, 216, 0.12);
+  border: 1px solid oklch(26.9% 0 0);
 }
 .pj-shot img {
   display: block;
@@ -73,18 +98,18 @@
   margin-bottom: 16px;
   padding: 14px 16px;
   border-radius: 10px;
-  border: 1px solid rgba(239, 231, 216, 0.12);
-  background: rgba(7, 10, 20, 0.45);
+  border: 1px solid oklch(26.9% 0 0);
+  background: oklch(14.5% 0 0);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 13px;
 }
 .pj-diff-head {
   margin: 0 0 10px;
-  color: rgba(239, 231, 216, 0.66);
+  color: oklch(70.8% 0 0);
 }
 .pj-diff-head b {
   font-weight: 500;
-  color: var(--ink);
+  color: oklch(97% 0 0);
 }
 .pj-diff ul {
   margin: 0;
@@ -96,7 +121,7 @@
 .pj-diff li {
   display: flex;
   gap: 10px;
-  color: rgba(239, 231, 216, 0.82);
+  color: oklch(87% 0 0);
 }
 .pj-diff li[data-sign="+"] {
   color: #9fe0a8;
@@ -106,35 +131,13 @@
   opacity: 0.8;
 }
 
-/* where the line ends: a faint star waiting, and the way to everything else */
-.pj-end {
-  position: absolute;
-  left: 12%;
-  top: var(--y);
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin: 0;
+.pj-more {
+  max-width: 1000px;
+  margin: 24px auto 0;
   font-size: 14px;
   font-weight: 500;
 }
-.pj-end-star {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 217, 166, 0.8);
-  animation: pj-ping 2.6s ease-out infinite;
-}
-@keyframes pj-ping {
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 rgba(255, 201, 138, 0.5);
-  }
-  60% {
-    box-shadow: 0 0 0 10px rgba(255, 201, 138, 0);
-  }
-}
-.pj-end a {
+.pj-more a {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -142,45 +145,16 @@
   color: var(--warm-hi);
   text-decoration: none;
 }
-.pj-end a:hover {
+.pj-more a:hover {
   color: var(--warm);
 }
-.pj-end a:focus-visible {
+.pj-more a:focus-visible {
   outline: 2px solid var(--warm-hi);
   outline-offset: 3px;
 }
-.pj-end svg {
+.pj-more svg {
   width: 15px;
   height: 15px;
-}
-
-/* phones and narrow windows: a straight column, no tilt, no line */
-@media (max-width: 899px) {
-  .pj-board {
-    height: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-    max-width: 560px;
-  }
-  .pj-card,
-  .pj-card[data-open] {
-    position: relative;
-    left: auto;
-    top: auto;
-    width: 100%;
-    transform: none;
-  }
-  .pj-path {
-    display: none;
-  }
-  .pj-end {
-    position: static;
-    margin-top: 8px;
-  }
-  .pj-end-star {
-    display: none;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -188,8 +162,7 @@
   .pj-card {
     transition: none;
   }
-  .pj-path path,
-  .pj-end-star {
+  .pj-path path {
     animation: none;
   }
 }

@@ -1,11 +1,11 @@
 import { education } from "@/config/education";
 import { RevealScope } from "@/components/RevealScope";
 import { RevealFallback, SectionHeader } from "@/components/SectionHeader";
-import { StarCard } from "@/components/cards/StarCard";
+import { PinCard } from "@/components/cards/PinCard";
 import "./education.css";
 
 /**
- * Education: one wide star card. Closed, the school, degree and GPA; open, honors, leadership and coursework.
+ * Education: one wide pinned card. Closed, the school, degree and GPA; open, honors, leadership and coursework.
  */
 
 export default function Education() {
@@ -16,28 +16,22 @@ export default function Education() {
       <RevealScope className="sx-inner">
         <SectionHeader id="ed-heading" eyebrow={education.eyebrow} heading={education.heading} intro={education.intro} />
 
-        <StarCard
-          theme="nebula"
+        <PinCard
+          theme="purple"
           reveal={0.1}
           header={
-            <span className="ed-head">
-              <span>
-                <span className="sc-kicker">
-                  {s.when} · {s.where}
-                </span>
-                <span className="sc-serif">{s.name}</span>
-                <span className="sc-role">{s.degree}</span>
+            <>
+              <span className="pc-num">{s.gpa} GPA</span>
+              <span className="pc-title">{s.name}</span>
+              <span className="pc-desc">
+                {s.degree} · {s.when} · {s.where}
               </span>
-              <span className="ed-gpa">
-                <span className="ed-gpa-num">{s.gpa}</span>
-                <span className="ed-gpa-label">GPA</span>
-              </span>
-            </span>
+            </>
           }
         >
           <div className="ed-cols">
             <div>
-              <p className="sc-label">Honors</p>
+              <p className="pc-label">Honors</p>
               <ul className="ed-list">
                 {s.honors.map((h) => (
                   <li key={h.title}>
@@ -48,7 +42,7 @@ export default function Education() {
               </ul>
             </div>
             <div>
-              <p className="sc-label">Leadership</p>
+              <p className="pc-label">Leadership</p>
               <ul className="ed-list">
                 <li>
                   <b>{s.leadership.title}</b>
@@ -57,7 +51,7 @@ export default function Education() {
               </ul>
             </div>
             <div>
-              <p className="sc-label">Coursework</p>
+              <p className="pc-label">Coursework</p>
               <p className="sx-tags">
                 {s.coursework.map((c) => (
                   <span key={c}>{c}</span>
@@ -65,7 +59,7 @@ export default function Education() {
               </p>
             </div>
           </div>
-        </StarCard>
+        </PinCard>
       </RevealScope>
     </section>
   );

@@ -1,36 +1,7 @@
-/* Education: one wide star card. */
+/* Education: one wide pinned card. */
 
 .ed {
   padding-top: clamp(40px, 5vw, 80px);
-}
-
-.ed-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px 32px;
-}
-.ed-head > span:first-child {
-  display: block;
-}
-.ed-gpa {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-}
-.ed-gpa-num {
-  font-family: var(--font-fraunces), Georgia, serif;
-  font-style: italic;
-  font-weight: 340;
-  font-size: 48px;
-  line-height: 1;
-  color: var(--sc-ink);
-  font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 1;
-}
-.ed-gpa-label {
-  font-size: 12.5px;
-  color: rgba(239, 231, 216, 0.7);
 }
 
 .ed-cols {
@@ -52,7 +23,7 @@
   font-weight: 600;
 }
 .ed-list span {
-  color: rgba(239, 231, 216, 0.72);
+  color: oklch(70.8% 0 0);
 }
 .ed-cols .sx-tags {
   margin: 0;
@@ -62,7 +33,7 @@
   .ed-cols {
     grid-template-columns: minmax(0, 1fr);
   }
-  .ed .sc {
+  .ed .pc {
     max-width: 560px;
     margin: 0 auto;
   }
