@@ -1,4 +1,4 @@
-/* Experience: two pinned cards side by side, their pins joined by a marching dashed line. */
+/* Experience: two Monochrome cards side by side, their corner stars joined by a marching dashed line. */
 
 .xp {
   padding-top: clamp(40px, 5vw, 80px);
@@ -9,15 +9,19 @@
   position: relative;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(24px, 3vw, 40px);
+  gap: var(--xp-gap);
   align-items: start;
 }
-/* from one card's pin to the other's: pins sit at 25% and 75%, 8 + 16px down */
+/* from one card's corner star to the other's: each star's centre is 6 + 14 + 26px in from its card's
+   top and right edges */
+.xp-grid {
+  --xp-gap: clamp(24px, 3vw, 40px);
+}
 .xp-line {
   position: absolute;
-  left: 25%;
-  top: 23px;
-  width: 50%;
+  left: calc(50% - var(--xp-gap) / 2 - 46px);
+  top: 45px;
+  width: calc(50% + var(--xp-gap) / 2);
   height: 2px;
   overflow: visible;
   pointer-events: none;
@@ -36,9 +40,13 @@
 
 .xp-meter-nums {
   margin: 0 0 14px;
-  font-family: "Comic Sans MS", "Chalkboard SE", sans-serif;
-  font-size: 2.25rem;
-  line-height: 2.5rem;
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+.xp-role {
+  font-weight: 700;
+  color: #fff;
 }
 .xp-from {
   color: oklch(55.6% 0 0);
@@ -72,7 +80,7 @@
   bottom: 0;
   width: var(--to);
   border-radius: 999px;
-  background: linear-gradient(to right, transparent, var(--pc-border) 40%, var(--pc-text));
+  background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.35) 50%, #fff);
   transform-origin: left center;
   transform: scaleX(0);
   transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
@@ -84,8 +92,8 @@
   height: 14px;
   margin: -7px 0 0 -7px;
   border-radius: 50%;
-  background: var(--pc-text);
-  box-shadow: 0 0 14px 4px var(--pc-border);
+  background: #fff;
+  box-shadow: 0 0 14px 4px rgba(255, 255, 255, 0.35);
   opacity: 0;
   transition: opacity 0.4s ease 1.2s;
 }

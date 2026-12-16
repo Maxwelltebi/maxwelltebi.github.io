@@ -1,40 +1,34 @@
 "use client";
 
 import { useId, useState, type CSSProperties, type ReactNode } from "react";
-import { Plus } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import "./pin-card.css";
 
 /**
- * The card every section after the hero is built from: the pinned "how it works" card, in its dark-mode
- * colours. A neutral frame, a pushpin in the card's colour, a tinted panel with a handwritten number,
- * a title and a line of description. The header is one button; it opens the panel to show `children`.
+ * The card every section after the hero is built from: the "Monochrome" card. A black rounded frame around
+ * a grey gradient, nested translucent circles in the top-right corner with a star pinned in the smallest
+ * one, a number, a bold title, a description, and "View more" in the bottom-right corner.
  *
- * Pass `open` and `onToggle` to control it (Projects keeps one card open at a time); leave them out and the
- * card keeps its own state. Closed content is `inert`, so its links are skipped by Tab and screen readers.
+ * "View more" is the one button: it opens the card to show `children` (and reads "View less" once open).
+ * A closed card opens from a click anywhere on it. Pass `open` and `onToggle` to control it (Projects keeps
+ * one card open at a time); leave them out and the card keeps its own state. Closed content is `inert`.
  */
 
-export type CardTheme = "orange" | "blue" | "purple";
-
-export function Pin({ className }: { className?: string }) {
+export function StarIcon({ className }: { className?: string }) {
   return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width="24"
-      height="24"
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      className={className}
-      aria-hidden="true"
-    >
-      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-      <path d="M16 3a1 1 0 0 1 .117 1.993l-.117 .007v4.764l1.894 3.789a1 1 0 0 1 .1 .331l.006 .116v2a1 1 0 0 1 -.883 .993l-.117 .007h-4v4a1 1 0 0 1 -1.993 .117l-.007 -.117v-4h-4a1 1 0 0 1 -.993 -.883l-.007 -.117v-2a1 1 0 0 1 .06 -.34l.046 -.107l1.894 -3.791v-4.762a1 1 0 0 1 -.117 -1.993l.117 -.007h8z" />
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+      <path
+        fill="currentColor"
+        d="M12 2C12.6 8.2 15.8 11.4 22 12C15.8 12.6 12.6 15.8 12 22C11.4 15.8 8.2 12.6 2 12C8.2 11.4 11.4 8.2 12 2Z"
+      />
     </svg>
   );
 }
 
 export function PinCard({
-  theme,
-  header,
+  number,
+  title,
+  desc,
   children,
   open: openProp,
   onToggle,
@@ -43,9 +37,11 @@ export function PinCard({
   headingLevel = 3,
   reveal,
 }: {
-  theme: CardTheme;
-  /** What the closed card shows, inside the button. Phrasing content only (spans), no blocks or links. */
-  header: ReactNode;
+  /** A short label above the title: "01", "4.0 GPA". */
+  number: ReactNode;
+  title: string;
+  /** The lines under the title. Phrasing content or paragraphs. */
+  desc: ReactNode;
   children: ReactNode;
   open?: boolean;
   onToggle?: () => void;
@@ -62,7 +58,7 @@ export function PinCard({
   const H = headingLevel === 2 ? "h2" : "h3";
 
   return (
-    <article className={`pc${className ? ` ${className}` : ""}`} data-theme={theme} data-open={open ? "true" : undefined} style={style}>
+    <article className={`pc${className ? ` ${className}` : ""}`} data-open={open ? "true" : undefined} style={style}>
       {/* the scroll reveal moves this wrapper, so it never fights the card's own hover */}
       <div
         className="pc-reveal"
@@ -70,20 +66,35 @@ export function PinCard({
         style={reveal === undefined ? undefined : ({ "--d": `${reveal}s` } as CSSProperties)}
       >
         <div className="pc-frame">
-          <Pin className="pc-pin" />
           <div className="pc-panel">
-            <H className="pc-h">
-              <button type="button" className="pc-toggle" aria-expanded={open} aria-controls={panelId} onClick={toggle}>
-                <span className="pc-head">{header}</span>
-                <span className="pc-plus" aria-hidden="true">
-                  <Plus strokeWidth={2} />
-                </span>
-              </button>
-            </H>
+            <div className="pc-corner" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+              <i />
+              <span>
+                <StarIcon />
+              </span>
+            </div>
+
+            <div className="pc-content">
+              <p className="pc-num">{number}</p>
+              <H className="pc-title">{title}</H>
+              <div className="pc-desc">{desc}</div>
+            </div>
+
             <div id={panelId} className="pc-more" inert={!open}>
               <div className="pc-more-in">
                 <div className="pc-body">{children}</div>
               </div>
+            </div>
+
+            <div className="pc-foot">
+              <button type="button" className="pc-view" aria-expanded={open} aria-controls={panelId} onClick={toggle}>
+                <span className="pc-view-label">{open ? "View less" : "View more"}</span>
+                <span className="sr-only"> about {title}</span>
+                <ChevronDown aria-hidden strokeWidth={3} />
+              </button>
             </div>
           </div>
         </div>

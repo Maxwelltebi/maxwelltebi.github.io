@@ -1,38 +1,30 @@
 /*
- * Pin card: the pinned "how it works" card in its dark-mode colours, value for value (Tailwind v4 palette):
- * frame neutral-900 with a neutral-800 border, 8px padding, 25px corners; a 32px pushpin in the card's -400
- * colour; a panel tinted -500/10 with a -500/20 border, 15px corners and padding; a handwritten 36px number,
- * a 24px semibold title and a 14px/20px description. Hover lifts it to scale 1.05 over the others.
- * Opening animates the panel's height with grid rows (0fr → 1fr), so no measuring is needed.
+ * The "Monochrome" card: a black rounded frame around a grey gradient; in the top-right corner, four
+ * translucent circles nested toward the corner and a white disc with a star pinned in it; a number, a bold
+ * white title, a grey description; "View more" with a chevron in the bottom-right corner. No icons elsewhere.
+ * On hover the card lifts (scale 1.05) and the corner circles swell one after another, the star turning.
+ * Opening animates the details' height with grid rows (0fr → 1fr), so no measuring is needed.
  */
 
 .pc {
   --pc-ease: cubic-bezier(0.4, 0, 0.2, 1);
   --pc-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --pc-text: #ffffff;
+  --pc-soft: rgba(255, 255, 255, 0.72);
+  --pc-dim: rgba(255, 255, 255, 0.5);
+  --pc-border: rgba(255, 255, 255, 0.16);
+  --pc-bg: rgba(255, 255, 255, 0.07);
   position: relative;
-  color: oklch(97% 0 0);
-}
-.pc[data-theme="orange"] {
-  --pc-text: oklch(75% 0.183 55.934);
-  --pc-bg: oklch(70.5% 0.213 47.604 / 0.1);
-  --pc-border: oklch(70.5% 0.213 47.604 / 0.2);
-}
-.pc[data-theme="blue"] {
-  --pc-text: oklch(70.7% 0.165 254.624);
-  --pc-bg: oklch(62.3% 0.214 259.815 / 0.1);
-  --pc-border: oklch(62.3% 0.214 259.815 / 0.2);
-}
-.pc[data-theme="purple"] {
-  --pc-text: oklch(71.4% 0.203 305.504);
-  --pc-bg: oklch(62.7% 0.265 303.9 / 0.1);
-  --pc-border: oklch(62.7% 0.265 303.9 / 0.2);
+  color: var(--pc-text);
 }
 
 .pc-frame {
-  padding: 8px;
-  border-radius: 25px;
-  background: oklch(20.5% 0 0);
-  border: 1px solid oklch(26.9% 0 0);
+  padding: 6px;
+  border-radius: 46px;
+  background: #000;
+  box-shadow:
+    0 30px 30px -12px rgba(0, 0, 0, 0.5),
+    0 10px 40px -20px rgba(0, 0, 0, 0.6);
   transition: transform 0.3s var(--pc-ease);
 }
 @media (hover: hover) {
@@ -44,108 +36,121 @@
   }
 }
 
-.pc-pin {
-  display: block;
-  width: 32px;
-  height: 32px;
-  margin: 0 auto 24px;
-  color: var(--pc-text);
-}
-
 .pc-panel {
   position: relative;
   display: flex;
   flex-direction: column;
+  min-height: 280px;
   overflow: hidden;
-  padding: 15px;
-  border-radius: 15px;
-  background: var(--pc-bg);
-  border: 1px solid var(--pc-border);
+  border-radius: 40px;
+  background: linear-gradient(165deg, #4d4d4d 0%, #333 38%, #222 72%, #1a1a1a 100%);
 }
 
-/* ---------- the header button ---------- */
+/* ---------- the corner: nested circles and the star ---------- */
 
-.pc-h {
-  margin: 0;
-  font: inherit;
-}
-.pc-toggle {
-  position: relative;
-  display: block;
-  width: 100%;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-.pc-toggle:focus-visible {
-  outline: 2px solid var(--warm-hi);
-  outline-offset: 6px;
-  border-radius: 8px;
-}
-.pc-head {
-  display: flex;
-  flex-direction: column;
-}
-/* open / close, in the number's row */
-.pc-plus {
+.pc-corner {
   position: absolute;
+  top: 0;
   right: 0;
-  top: 2px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
+  pointer-events: none;
+}
+.pc-corner i,
+.pc-corner span {
+  position: absolute;
+  display: block;
+  aspect-ratio: 1;
   border-radius: 50%;
-  border: 1px solid var(--pc-border);
-  color: var(--pc-text);
-  transition:
-    transform 0.4s var(--pc-ease-out),
-    background-color 0.3s ease;
+  transition: transform 0.5s var(--pc-ease-out);
+  transform-origin: top right;
 }
-.pc-plus svg {
-  width: 15px;
-  height: 15px;
+.pc-corner i {
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: -10px 10px 20px 0 rgba(0, 0, 0, 0.12);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
 }
-.pc-toggle:hover .pc-plus {
-  background-color: var(--pc-bg);
+.pc-corner i:nth-child(1) {
+  top: -14px;
+  right: -14px;
+  width: 170px;
 }
-.pc[data-open] .pc-plus {
-  transform: rotate(45deg);
+.pc-corner i:nth-child(2) {
+  top: -6px;
+  right: -6px;
+  width: 136px;
+  transition-delay: 0.08s;
+}
+.pc-corner i:nth-child(3) {
+  top: 2px;
+  right: 2px;
+  width: 104px;
+  transition-delay: 0.16s;
+}
+.pc-corner i:nth-child(4) {
+  top: 8px;
+  right: 8px;
+  width: 76px;
+  transition-delay: 0.24s;
+}
+.pc-corner span {
+  top: 14px;
+  right: 14px;
+  width: 52px;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  color: #111;
+  transition-delay: 0.32s;
+}
+.pc-corner svg {
+  width: 26px;
+  height: 26px;
+  transition: transform 0.6s var(--pc-ease-out) 0.32s;
+}
+@media (hover: hover) {
+  .pc:hover .pc-corner i,
+  .pc:hover .pc-corner span {
+    transform: scale(1.08);
+  }
+  .pc:hover .pc-corner svg {
+    transform: rotate(90deg);
+  }
 }
 
-/* the three lines a header is made of, as on the original card */
+/* ---------- the words ---------- */
+
+.pc-content {
+  position: relative;
+  padding: 26px 26px 0;
+}
 .pc-num {
-  display: block;
-  margin-bottom: 20px;
-  font-family: "Comic Sans MS", "Chalkboard SE", sans-serif;
-  font-size: 2.25rem;
-  line-height: 2.5rem;
-  color: var(--pc-text);
+  margin: 0 0 58px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  color: var(--pc-dim);
 }
 .pc-title {
-  display: block;
-  margin-bottom: 10px;
-  padding-right: 44px;
-  font-size: 1.5rem;
-  font-weight: 600;
-  line-height: 1;
-  color: oklch(97% 0 0);
+  margin: 0 0 14px;
+  padding-right: 8px;
+  font-family: var(--font-sans);
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--pc-text);
 }
 .pc-desc {
-  display: block;
-  font-size: 0.875rem;
-  line-height: 1.25rem;
-  letter-spacing: -0.025em;
-  color: oklch(70.8% 0 0);
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--pc-soft);
 }
-.pc-desc + .pc-desc {
-  margin-top: 6px;
+.pc-desc > p {
+  margin: 0;
+}
+.pc-desc > p + p {
+  margin-top: 8px;
 }
 
 /* ---------- the part that opens ---------- */
@@ -163,8 +168,8 @@
   overflow: hidden;
 }
 .pc-body {
-  margin-top: 16px;
-  padding-top: 16px;
+  margin: 18px 26px 0;
+  padding-top: 18px;
   border-top: 1px solid var(--pc-border);
   opacity: 0;
   transform: translateY(-8px);
@@ -181,16 +186,70 @@
   margin-bottom: 0;
 }
 
+/* ---------- View more ---------- */
+
+.pc-foot {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: auto;
+  padding: 18px 20px 14px;
+}
+.pc-view {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: #fff;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.pc-view-label {
+  padding: 1px 5px;
+  border: 1px solid #fff;
+  border-radius: 4px;
+}
+.pc-view svg {
+  width: 15px;
+  height: 15px;
+  transition: transform 0.4s var(--pc-ease-out);
+}
+.pc[data-open] .pc-view svg {
+  transform: rotate(180deg);
+}
+.pc-view:hover .pc-view-label {
+  background: #fff;
+  color: #111;
+}
+.pc-view:focus-visible {
+  outline: 2px solid var(--warm-hi);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+/* a closed card opens from a click anywhere on it */
+.pc:not([data-open]) .pc-view::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 40px;
+}
+
+/* ---------- what an open card holds ---------- */
+
 .pc-text {
   margin: 0 0 16px;
-  font-size: 0.875rem;
-  line-height: 1.4rem;
-  color: oklch(87% 0 0);
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.84);
 }
 .pc-label {
   margin: 0 0 8px;
-  font-size: 0.8rem;
-  color: oklch(70.8% 0 0);
+  font-size: 12.5px;
+  color: var(--pc-dim);
 }
 .pc-metrics {
   display: grid;
@@ -204,26 +263,30 @@
   gap: 2px;
 }
 .pc-metrics dt {
-  font-size: 0.75rem;
-  line-height: 1.1rem;
-  color: oklch(70.8% 0 0);
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--pc-dim);
 }
 .pc-metrics dd {
   margin: 0;
-  font-family: "Comic Sans MS", "Chalkboard SE", sans-serif;
-  font-size: 1.6rem;
-  line-height: 1.2;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.15;
   color: var(--pc-text);
 }
 .pc-body .sx-dashes {
   margin-bottom: 16px;
-  font-size: 0.875rem;
+  font-size: 14px;
 }
 .pc-body .sx-dashes li::before {
-  background: var(--pc-text);
+  background: #fff;
 }
 .pc-body .sx-tags {
   margin: 0 0 16px;
+}
+.pc-body .sx-tags > span:not(.sr-only) {
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.05);
 }
 .pc-links {
   display: flex;
@@ -237,24 +300,25 @@
   min-height: 44px;
   padding: 0 18px;
   border-radius: 999px;
-  border: 1px solid var(--pc-border);
-  color: oklch(97% 0 0);
-  font-size: 0.875rem;
-  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
   text-decoration: none;
-  transition: background-color 0.3s ease;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
 }
 .pc-links a:first-child {
-  background: oklch(97% 0 0);
-  border-color: oklch(97% 0 0);
-  color: oklch(20.5% 0 0);
+  background: #fff;
+  border-color: #fff;
+  color: #111;
 }
 .pc-links a:hover {
-  background: var(--pc-bg);
+  background: rgba(255, 255, 255, 0.12);
 }
 .pc-links a:first-child:hover {
-  background: var(--warm-hi);
-  border-color: var(--warm-hi);
+  background: #e6e6e6;
 }
 .pc-links a:focus-visible {
   outline: 2px solid var(--warm-hi);
@@ -269,7 +333,10 @@
   .pc-frame,
   .pc-more,
   .pc-body,
-  .pc-plus {
+  .pc-view svg,
+  .pc-corner i,
+  .pc-corner span,
+  .pc-corner svg {
     transition: none;
   }
 }

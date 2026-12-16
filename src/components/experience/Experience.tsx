@@ -2,16 +2,14 @@ import type { CSSProperties } from "react";
 import { experience } from "@/config/experience";
 import { RevealScope } from "@/components/RevealScope";
 import { RevealFallback, SectionHeader } from "@/components/SectionHeader";
-import { PinCard, type CardTheme } from "@/components/cards/PinCard";
+import { PinCard } from "@/components/cards/PinCard";
 import "./experience.css";
 
 /**
- * Experience: one pinned card per role, side by side, their pins joined by the same marching dashed line as
- * the projects. Closed, a card says who, when and what; open, it shows the headline result (as a meter where
- * it is a percentage), the numbers, what I did and the stack.
+ * Experience: one Monochrome card per role, side by side, their corner stars joined by the same marching
+ * dashed line as the projects. Closed, a card says who, when and what; open, it shows the headline result
+ * (as a meter where it is a percentage), the numbers, what I did and the stack.
  */
-
-const THEMES: CardTheme[] = ["orange", "blue", "purple"];
 
 export default function Experience() {
   return (
@@ -27,16 +25,13 @@ export default function Experience() {
           {experience.jobs.map((j, i) => (
             <PinCard
               key={j.id}
-              theme={THEMES[i % THEMES.length]}
               reveal={0.1 + i * 0.12}
-              header={
+              number={`${j.when} · ${j.where}`}
+              title={j.org}
+              desc={
                 <>
-                  <span className="pc-num">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="pc-title">{j.org}</span>
-                  <span className="pc-desc">
-                    {j.role} · {j.when} · {j.where}
-                  </span>
-                  <span className="pc-desc">{j.lede}</span>
+                  <p className="xp-role">{j.role}</p>
+                  <p>{j.lede}</p>
                 </>
               }
             >

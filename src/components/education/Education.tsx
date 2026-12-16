@@ -5,7 +5,7 @@ import { PinCard } from "@/components/cards/PinCard";
 import "./education.css";
 
 /**
- * Education: one wide pinned card. Closed, the school, degree and GPA; open, honors, leadership and coursework.
+ * Education: one wide Monochrome card. Closed, the school, degree and GPA; open, honors, leadership and coursework.
  */
 
 export default function Education() {
@@ -17,16 +17,13 @@ export default function Education() {
         <SectionHeader id="ed-heading" eyebrow={education.eyebrow} heading={education.heading} intro={education.intro} />
 
         <PinCard
-          theme="purple"
           reveal={0.1}
-          header={
-            <>
-              <span className="pc-num">{s.gpa} GPA</span>
-              <span className="pc-title">{s.name}</span>
-              <span className="pc-desc">
-                {s.degree} · {s.when} · {s.where}
-              </span>
-            </>
+          number={`${s.when} · ${s.where}`}
+          title={s.name}
+          desc={
+            <p>
+              {s.degree} · {s.gpa} GPA
+            </p>
           }
         >
           <div className="ed-cols">

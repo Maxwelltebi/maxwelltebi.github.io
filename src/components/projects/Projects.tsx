@@ -7,17 +7,15 @@ import { site } from "@/config/site";
 import { work, type Project } from "@/config/work";
 import { RevealScope } from "@/components/RevealScope";
 import { RevealFallback, SectionHeader } from "@/components/SectionHeader";
-import { PinCard, type CardTheme } from "@/components/cards/PinCard";
+import { PinCard } from "@/components/cards/PinCard";
 import "./projects.css";
 
 /**
- * Projects: pinned cards laid out and linked exactly as the "how it works" board: the same positions and
- * ±8° tilts, and the same marching dashed path behind them (from 768px up). One card is open at a time: it
+ * Projects: Monochrome cards laid out and linked as the "how it works" board: the same positions and ±8°
+ * tilts, and the same marching dashed path behind them (from 768px up). One card is open at a time: it
  * straightens, widens about its centre and unfolds the screenshot, numbers, details and links. The board
  * grows to hold it. Escape closes it.
  */
-
-const THEMES: CardTheme[] = ["orange", "blue", "purple"];
 
 /** The board's card positions: top in px, and either `left` or `right` in % of the board; tilt in degrees. */
 const POSITIONS: { top: number; left?: number; right?: number; rotate: number }[] = [
@@ -123,7 +121,6 @@ export default function Projects() {
             return (
               <PinCard
                 key={p.id}
-                theme={THEMES[i % THEMES.length]}
                 className="pj-card"
                 style={
                   {
@@ -136,16 +133,13 @@ export default function Projects() {
                 open={open === i}
                 onToggle={() => setOpen(open === i ? null : i)}
                 reveal={0.1 + i * 0.12}
-                header={
+                number={
                   <>
-                    <span className="pc-num">
-                      {String(i + 1).padStart(2, "0")}
-                      <span className="sr-only"> of {total}</span>
-                    </span>
-                    <span className="pc-title">{p.title}</span>
-                    <span className="pc-desc">{p.kind}</span>
+                    {String(i + 1).padStart(2, "0")} / {total}
                   </>
                 }
+                title={p.title}
+                desc={<p>{p.kind}</p>}
               >
                 <Visual p={p} />
                 <p className="pc-text">{p.summary}</p>
