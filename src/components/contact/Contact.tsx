@@ -4,11 +4,12 @@ import { RevealScope } from "@/components/RevealScope";
 import { RevealFallback } from "@/components/SectionHeader";
 import ContactActions from "./ContactActions";
 import { GrainDissolve } from "@/components/ui/grain-dissolve";
+import CloudFloor from "@/components/night/CloudFloor";
 import "./contact.css";
 
 /**
- * Contact: the night's last scene. The portrait, printed in grains of dust (Grain Dissolve), fills the whole
- * section behind everything; the invitation and the ways to reach me sit centred on top of it, over a soft
+ * Contact: the night's last scene, on the same cloud sea as the rest of the page. The portrait, printed in
+ * grains of dust (Grain Dissolve), fills the whole section behind everything; the invitation and the ways to reach me sit centred on top of it, over a soft
  * veil that keeps them readable. The grains gather on arrival, blow away from the pointer and drift back,
  * and a click sends a shockwave through them.
  */
@@ -22,6 +23,7 @@ export default function Contact() {
       <RevealFallback />
       <div className="sx-stars" aria-hidden="true" />
       <div className="ct-horizon" aria-hidden="true" />
+      <CloudFloor />
       {/* the face sits a little above the middle of the photo; it stays centred behind the words */}
       <div className="ct-portrait">
         <GrainDissolve src={c.portrait} alt={c.portraitAlt} focus={[0.5, 0.42]} />
