@@ -300,39 +300,16 @@
   font-size: clamp(12px, 1cqw, 14.5px);
   line-height: 1.2;
 }
-.tb-avail {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.75em;
-  justify-self: start;
-  font-weight: 500;
-  color: var(--ink);
-}
-.tb-dot {
-  position: relative;
-  width: 8px;
-  height: 8px;
-  flex: none;
-  border-radius: 50%;
-  background: var(--warm);
-}
-.tb-dot::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: var(--warm);
-}
-.tb-avail-short {
-  display: none;
-}
+/* the bottom row keeps its three columns: the left one stays empty, location in the middle, focus at right */
 .tb-note {
+  grid-column: 2;
   justify-self: center;
   font-size: 0.9em;
   letter-spacing: 0.02em;
   color: var(--ink-bright);
 }
 .tb-focus {
+  grid-column: 3;
   justify-self: end;
   display: inline-flex;
   align-items: center;
@@ -368,17 +345,14 @@
   .tb-foot {
     grid-template-columns: 1fr auto;
   }
+  .tb-focus {
+    grid-column: 2;
+  }
 }
 @container (max-width: 599px) {
   .tb-desc {
     font-size: 14px;
     line-height: 1.5;
-  }
-  .tb-avail-long {
-    display: none;
-  }
-  .tb-avail-short {
-    display: inline;
   }
   .tb-foot {
     font-size: 12px;
@@ -668,17 +642,6 @@
     transform: rotate(0.35deg);
   }
 }
-@keyframes tb-pulse {
-  0% {
-    transform: scale(1);
-    opacity: 0.7;
-  }
-  70%,
-  100% {
-    transform: scale(2.8);
-    opacity: 0;
-  }
-}
 @keyframes tb-grain {
   0% {
     transform: translate(0, 0);
@@ -770,9 +733,6 @@
 .tb-hero[data-ready="true"] .tb-grain {
   animation: tb-grain 1.2s steps(4) infinite;
 }
-.tb-hero[data-ready="true"] .tb-dot::after {
-  animation: tb-pulse 2.4s ease-out 1s infinite;
-}
 
 /* Navbar: hidden until the intro decides how to play (no JavaScript: see the noscript rule in Hero) */
 .tb-hero[data-intro="pending"] .tb-nin,
@@ -804,7 +764,6 @@
   .tb-hero .tb-glow i,
   .tb-hero .tb-sway,
   .tb-hero .tb-grain,
-  .tb-hero .tb-dot::after,
   .tb-hero .tb-wires path {
     animation: none !important;
     opacity: 1 !important;

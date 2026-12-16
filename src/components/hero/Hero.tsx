@@ -559,11 +559,6 @@ export default function Hero() {
             </div>
           </div>
           <div ref={footRef} className="tb-foot">
-            <span className="tb-avail tb-in" style={d(BEAT.foot)}>
-              <span className="tb-dot" aria-hidden="true" />
-              <span className="tb-avail-long">{hero.availability}</span>
-              <span className="tb-avail-short">{hero.availabilityShort}</span>
-            </span>
             <span className="tb-note tb-in" style={d(BEAT.foot + 0.1)}>
               {site.location}
             </span>

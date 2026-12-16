@@ -31,7 +31,6 @@ export const site = {
     primaryCta: { label: "View my work", href: "#work" },
     secondaryCta: { label: "Résumé" },
     availability: "Open to Summer 2027 internships & research",
-    availabilityShort: "Open to 2027 internships",
     focus: ["backend", "full-stack", "ML"],
   },
 
