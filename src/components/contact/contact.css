@@ -1,20 +1,37 @@
-/* Contact: the night's last scene, then the footer. */
+/* Contact: first light. The sky warms from the night above it toward the dawn in the footer below. */
 
 .ct {
-  padding-bottom: clamp(72px, 9vw, 136px);
+  padding-bottom: clamp(96px, 12vw, 190px);
   background:
-    radial-gradient(50% 50% at 78% 55%, rgba(255, 196, 128, 0.08), transparent 70%),
-    linear-gradient(to bottom, #0b1121 0, var(--night) 45%, #0c1427 100%);
+    radial-gradient(50% 50% at 78% 45%, rgba(255, 196, 128, 0.08), transparent 70%),
+    linear-gradient(to bottom, #1a1f44 0, #2e2b52 45%, #4a3a5e 80%, #5e4264 100%);
 }
-/* a low, warm band where the sky meets the land, as in the hero's painting */
+/* the sun's glow, still below the horizon. It fades out before the section's edge, so the footer meets it cleanly */
 .ct-horizon {
   position: absolute;
-  left: -10%;
-  right: -10%;
-  bottom: -30%;
-  height: 60%;
+  left: 15%;
+  right: 15%;
+  bottom: 0;
+  height: 75%;
   pointer-events: none;
-  background: radial-gradient(50% 50% at 50% 100%, rgba(255, 170, 100, 0.1), transparent 70%);
+  background: radial-gradient(closest-side at 50% 62%, rgba(255, 190, 130, 0.3), rgba(255, 150, 110, 0.1) 55%, rgba(255, 140, 100, 0));
+  animation: ct-rise 14s ease-in-out infinite;
+}
+@keyframes ct-rise {
+  0%,
+  100% {
+    transform: translateY(40px);
+    opacity: 0.75;
+  }
+  50% {
+    transform: none;
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ct-horizon {
+    animation: none;
+  }
 }
 
 .ct-grid {
@@ -260,17 +277,69 @@
   }
 }
 
-/* ======================= footer ======================= */
+/* ======================= footer: dawn on the same clifftop ======================= */
 
+/*
+ * The bookend: the hero's two paintings again, at dawn. The cloud sea (sky.webp) takes the dawn's colours
+ * through mix-blend-mode: luminosity, and its night sky is masked away; the clifftop stands in front.
+ * The links sit low, on the dark land, with a scrim under them for narrow screens where land is scarce.
+ */
 .ft {
   position: relative;
-  padding: 36px 0 40px;
-  border-top: 1px solid rgba(239, 231, 216, 0.08);
-  background: #0a0f1d;
+  height: clamp(520px, 52vw, 820px);
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  padding: 0 0 clamp(28px, 3vw, 44px);
+  background: linear-gradient(to bottom, #5e4264 0, #9a5e6c 22%, #d88a70 42%, #f1b07c 58%, #f8d6a2 80%);
   color: var(--ink-soft);
   font-size: 13.5px;
 }
+.ft-sun {
+  position: absolute;
+  right: 9%;
+  top: 27%;
+  width: clamp(200px, 25vw, 380px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(closest-side, #fff6e2 0, #ffe7bd 22%, rgba(255, 214, 160, 0.55) 42%, rgba(255, 190, 130, 0));
+  animation: ft-rise 16s ease-in-out infinite;
+}
+@keyframes ft-rise {
+  0%,
+  100% {
+    transform: translateY(40px);
+  }
+  50% {
+    transform: none;
+  }
+}
+.ft-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 46% 100%;
+  pointer-events: none;
+  user-select: none;
+}
+.ft-clouds {
+  mix-blend-mode: luminosity;
+  opacity: 0.85;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 44%, #000 60%);
+  mask-image: linear-gradient(to bottom, transparent 44%, #000 60%);
+}
+.ft-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to top, rgba(8, 12, 26, 0.7), rgba(8, 12, 26, 0) 34%);
+}
 .ft-inner {
+  position: relative;
   display: grid;
   grid-template-columns: auto 1fr auto;
   align-items: center;
@@ -297,6 +366,9 @@
   list-style: none;
 }
 .ft a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
   color: var(--ink-bright);
   text-decoration: none;
   transition: color 0.3s ease;
@@ -309,8 +381,6 @@
   outline-offset: 3px;
 }
 .ft-top {
-  display: inline-flex;
-  align-items: center;
   gap: 6px;
 }
 .ft-note {
@@ -320,10 +390,10 @@
   justify-content: space-between;
   gap: 6px 24px;
   margin: 6px 0 0;
-  padding-top: 20px;
-  border-top: 1px solid rgba(239, 231, 216, 0.06);
+  padding-top: 18px;
+  border-top: 1px solid rgba(239, 231, 216, 0.1);
   font-size: 12.5px;
-  color: rgba(239, 231, 216, 0.5);
+  color: rgba(239, 231, 216, 0.62);
 }
 @media (max-width: 720px) {
   .ft-inner {
@@ -335,5 +405,13 @@
   }
   .ft-nav ul {
     justify-content: flex-start;
+  }
+  .ft-scrim {
+    background: linear-gradient(to top, rgba(8, 12, 26, 0.85), rgba(8, 12, 26, 0) 55%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ft-sun {
+    animation: none;
   }
 }

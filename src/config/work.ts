@@ -1,5 +1,6 @@
 /**
- * The Work section's content. Every number here comes from the résumé; keep them in step when it changes.
+ * The Projects section's content (the section keeps the id "work"). Every number here comes from the résumé;
+ * keep them in step when it changes. Each project is one card; the card opens to show the rest.
  */
 
 export interface Metric {
@@ -28,10 +29,10 @@ export interface Project {
 }
 
 export const work = {
-  eyebrow: "Selected work",
+  eyebrow: "Projects",
   heading: "What I've built",
   intro:
-    "A platform people use, an engine measured against real numbers, and a change to a refactoring tool other engineers rely on.",
+    "A platform people use, an engine measured against real numbers, and a change to a refactoring tool other engineers rely on. Open a card for the details.",
   projects: [
     {
       id: "hackxperience",

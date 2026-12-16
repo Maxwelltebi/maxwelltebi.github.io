@@ -18,12 +18,15 @@ session storage.
 | What | File |
 | --- | --- |
 | All copy, links, nav, availability, Contact and footer text | `src/config/site.ts` |
-| Work / Experience / Research text and numbers | `src/config/work.ts`, `experience.ts`, `research.ts` |
-| Section components | `src/components/{work,experience,research,contact,footer}/` |
-| Shared section header, stars, scroll reveal | `src/components/SectionHeader.tsx`, `section.css`, `RevealScope.tsx` |
+| Projects / Experience / Education text and numbers | `src/config/work.ts`, `experience.ts`, `education.ts` (the research role reads `research.ts`) |
+| Section components | `src/components/{projects,experience,education,contact,footer}/` |
+| The star card every section is built from (opens on click) | `src/components/cards/StarCard.tsx`, `star-card.css` |
+| The one stretch of night behind Projects, Experience and Education | `src/components/night/NightBand.tsx`, `night.css` |
+| Shared section header, scroll reveal | `src/components/SectionHeader.tsx`, `section.css`, `RevealScope.tsx` |
 | Portrait (Contact) | `public/contact/portrait.webp` |
 | Project screenshots | `public/work/` |
 | Hero (navbar, intro, night scene, light) | `src/components/hero/Hero.tsx`, `hero.css` |
+| Footer (the same clifftop at dawn) | `src/components/footer/Footer.tsx`, footer styles in `contact.css` |
 | Scene geometry (land outline, laptop, wires) | `src/components/hero/scene.ts` |
 | Résumé window | `src/components/ResumeModal.tsx` |
 | Résumé PDF and page images | `public/resume/` |
