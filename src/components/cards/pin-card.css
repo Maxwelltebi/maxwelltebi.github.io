@@ -1,7 +1,8 @@
 /*
- * The "Monochrome" card: a black rounded frame around a grey gradient; in the top-right corner, four
- * translucent circles nested toward the corner and a white disc with a star pinned in it; a number, a bold
- * white title, a grey description; "View more" with a chevron in the bottom-right corner. No icons elsewhere.
+ * The "Monochrome" card, in the site's own night colours: a near-black navy frame around a gradient of the
+ * hero's sky (night blue, lighter at the top left), cream ink, warm accents. In the top-right corner, four
+ * translucent circles nested toward the corner and a cream disc with a navy star pinned in it; a warm number,
+ * a bold cream title, a soft description; "View more" with a chevron in the bottom-right. No icons elsewhere.
  * On hover the card lifts (scale 1.05) and the corner circles swell one after another, the star turning.
  * Opening animates the details' height with grid rows (0fr → 1fr), so no measuring is needed.
  */
@@ -9,11 +10,12 @@
 .pc {
   --pc-ease: cubic-bezier(0.4, 0, 0.2, 1);
   --pc-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --pc-text: #ffffff;
-  --pc-soft: rgba(255, 255, 255, 0.72);
-  --pc-dim: rgba(255, 255, 255, 0.5);
-  --pc-border: rgba(255, 255, 255, 0.16);
-  --pc-bg: rgba(255, 255, 255, 0.07);
+  --pc-text: var(--ink);
+  --pc-soft: var(--ink-soft);
+  --pc-dim: rgba(239, 231, 216, 0.58);
+  --pc-border: rgba(239, 231, 216, 0.16);
+  --pc-bg: rgba(239, 231, 216, 0.07);
+  --pc-accent: var(--warm);
   position: relative;
   color: var(--pc-text);
 }
@@ -21,10 +23,11 @@
 .pc-frame {
   padding: 6px;
   border-radius: 46px;
-  background: #000;
+  background: var(--night-deep);
   box-shadow:
-    0 30px 30px -12px rgba(0, 0, 0, 0.5),
-    0 10px 40px -20px rgba(0, 0, 0, 0.6);
+    0 30px 30px -12px rgba(4, 6, 14, 0.55),
+    0 10px 40px -20px rgba(4, 6, 14, 0.7),
+    inset 0 0 0 1px rgba(239, 231, 216, 0.06);
   transition: transform 0.3s var(--pc-ease);
 }
 @media (hover: hover) {
@@ -43,7 +46,9 @@
   min-height: 280px;
   overflow: hidden;
   border-radius: 40px;
-  background: linear-gradient(165deg, #4d4d4d 0%, #333 38%, #222 72%, #1a1a1a 100%);
+  background:
+    radial-gradient(70% 55% at 100% 0%, rgba(255, 196, 128, 0.07), transparent 70%),
+    linear-gradient(165deg, #2c3860 0%, #1d2747 38%, #141c36 72%, #0f162b 100%);
 }
 
 /* ---------- the corner: nested circles and the star ---------- */
@@ -64,8 +69,8 @@
   transform-origin: top right;
 }
 .pc-corner i {
-  background: rgba(255, 255, 255, 0.07);
-  box-shadow: -10px 10px 20px 0 rgba(0, 0, 0, 0.12);
+  background: rgba(239, 231, 216, 0.07);
+  box-shadow: -10px 10px 20px 0 rgba(4, 6, 14, 0.18);
   -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
 }
@@ -98,8 +103,9 @@
   width: 52px;
   display: grid;
   place-items: center;
-  background: #fff;
-  color: #111;
+  background: var(--ink);
+  color: var(--night);
+  box-shadow: 0 0 22px rgba(255, 201, 138, 0.25);
   transition-delay: 0.32s;
 }
 .pc-corner svg {
@@ -129,7 +135,7 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   font-variant-numeric: tabular-nums;
-  color: var(--pc-dim);
+  color: var(--pc-accent);
 }
 .pc-title {
   margin: 0 0 14px;
@@ -202,7 +208,7 @@
   padding: 0 4px;
   border: 0;
   background: none;
-  color: #fff;
+  color: var(--ink);
   font: inherit;
   font-size: 12.5px;
   font-weight: 800;
@@ -210,7 +216,7 @@
 }
 .pc-view-label {
   padding: 1px 5px;
-  border: 1px solid #fff;
+  border: 1px solid var(--ink);
   border-radius: 4px;
 }
 .pc-view svg {
@@ -222,8 +228,9 @@
   transform: rotate(180deg);
 }
 .pc-view:hover .pc-view-label {
-  background: #fff;
-  color: #111;
+  background: var(--warm-hi);
+  border-color: var(--warm-hi);
+  color: var(--night);
 }
 .pc-view:focus-visible {
   outline: 2px solid var(--warm-hi);
@@ -244,7 +251,7 @@
   margin: 0 0 16px;
   font-size: 14px;
   line-height: 1.6;
-  color: rgba(255, 255, 255, 0.84);
+  color: var(--ink-bright);
 }
 .pc-label {
   margin: 0 0 8px;
@@ -272,21 +279,21 @@
   font-size: 24px;
   font-weight: 800;
   line-height: 1.15;
-  color: var(--pc-text);
+  color: var(--warm-hi);
 }
 .pc-body .sx-dashes {
   margin-bottom: 16px;
   font-size: 14px;
 }
 .pc-body .sx-dashes li::before {
-  background: #fff;
+  background: var(--warm);
 }
 .pc-body .sx-tags {
   margin: 0 0 16px;
 }
 .pc-body .sx-tags > span:not(.sr-only) {
-  border-color: rgba(255, 255, 255, 0.2);
-  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(239, 231, 216, 0.18);
+  background: rgba(239, 231, 216, 0.04);
 }
 .pc-links {
   display: flex;
@@ -300,8 +307,8 @@
   min-height: 44px;
   padding: 0 18px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  color: #fff;
+  border: 1px solid rgba(239, 231, 216, 0.3);
+  color: var(--ink);
   font-size: 14px;
   font-weight: 700;
   text-decoration: none;
@@ -310,15 +317,16 @@
     color 0.3s ease;
 }
 .pc-links a:first-child {
-  background: #fff;
-  border-color: #fff;
-  color: #111;
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--night);
 }
 .pc-links a:hover {
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(239, 231, 216, 0.1);
 }
 .pc-links a:first-child:hover {
-  background: #e6e6e6;
+  background: var(--warm-hi);
+  border-color: var(--warm-hi);
 }
 .pc-links a:focus-visible {
   outline: 2px solid var(--warm-hi);

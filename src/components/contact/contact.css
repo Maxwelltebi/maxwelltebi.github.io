@@ -1,6 +1,10 @@
 /* Contact: first light. The sky warms from the night above it toward the dawn in the footer below. */
 
 .ct {
+  display: flex;
+  align-items: center;
+  min-height: max(760px, 100svh);
+  padding-top: clamp(96px, 12vw, 180px);
   padding-bottom: clamp(96px, 12vw, 190px);
   background:
     radial-gradient(50% 50% at 78% 45%, rgba(255, 196, 128, 0.08), transparent 70%),
@@ -34,11 +38,29 @@
   }
 }
 
-.ct-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+/* the portrait, in dust, across the whole section (capped, so very wide screens don't blow the face up) */
+.ct-portrait {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: min(100%, 1200px);
+  transform: translateX(-50%);
+  /* the grains follow the pointer from the window, so they never block the links on top */
+  pointer-events: none;
+}
+/* a soft dusk behind the words, so they read over the brightest grains */
+.ct-veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 46% 50% at 50% 54%, rgba(30, 32, 70, 0.6), rgba(30, 32, 70, 0) 74%);
+}
+.ct-center {
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 56px clamp(40px, 6vw, 112px);
+  text-align: center;
 }
 
 /* ---------- text ---------- */
@@ -46,6 +68,7 @@
 .ct-heading {
   display: flex;
   flex-direction: column;
+  align-items: center;
   margin: 0;
   font-family: var(--font-fraunces), Georgia, serif;
   font-style: italic;
@@ -59,6 +82,12 @@
   color: var(--warm-hi);
   text-shadow: 0 0 34px rgba(255, 190, 110, 0.35);
 }
+.ct-heading,
+.ct-status,
+.ct-body,
+.ct-actions {
+  text-shadow: 0 1px 18px rgba(20, 22, 50, 0.75);
+}
 .ct-status {
   display: inline-flex;
   align-items: center;
@@ -68,16 +97,9 @@
   font-weight: 500;
   color: var(--ink-bright);
 }
-.ct-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #8fe3a8;
-  box-shadow: 0 0 0 4px rgba(143, 227, 168, 0.14), 0 0 12px rgba(143, 227, 168, 0.6);
-}
 .ct-body {
   max-width: 54ch;
-  margin: 14px 0 0;
+  margin: 14px auto 0;
   font-size: clamp(15px, 1.2vw, 18px);
   line-height: 1.65;
   color: var(--ink-soft);
@@ -89,6 +111,7 @@
 /* the email, large, with a copy button */
 .ct-mail {
   display: flex;
+  justify-content: center;
   align-items: center;
   flex-wrap: wrap;
   gap: 12px 18px;
@@ -138,6 +161,7 @@
 
 .ct-links {
   display: flex;
+  justify-content: center;
   flex-wrap: wrap;
   gap: 10px;
   margin: 22px 0 0;
@@ -152,7 +176,9 @@
   padding: 12px 20px;
   border: 1px solid rgba(239, 231, 216, 0.16);
   border-radius: 999px;
-  background: transparent;
+  background: rgba(20, 22, 50, 0.55);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
   color: var(--ink);
   font: inherit;
   font-size: 15px;
@@ -172,59 +198,6 @@
 }
 .ct-links svg {
   color: var(--warm);
-}
-
-/* ---------- portrait ---------- */
-
-.ct-portrait {
-  position: relative;
-  margin: 0;
-  justify-self: end;
-  width: min(100%, 360px);
-}
-/* no frame: the portrait floats on the night */
-.ct-float {
-  position: relative;
-  aspect-ratio: 3 / 4;
-}
-.ct-grain {
-  position: absolute;
-  inset: -16%;
-  /* the grains follow the pointer from the window, so the bleed never blocks clicks beside it */
-  pointer-events: none;
-}
-/* the caption sits clear of the grains' bleed below the portrait (16% of its height = 21.3% of its width) */
-.ct-portrait .ct-caption {
-  margin-top: 23%;
-}
-.ct-caption {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 14px;
-  padding: 0 6px;
-  font-size: 13px;
-  color: var(--ink-soft);
-}
-.ct-caption span:first-child {
-  font-family: var(--font-fraunces), Georgia, serif;
-  font-style: italic;
-  font-size: 15px;
-  color: var(--ink-bright);
-}
-
-/* ---------- narrow screens ---------- */
-
-@media (max-width: 899px) {
-  .ct-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .ct-portrait {
-    grid-row: 1;
-    justify-self: center;
-    width: min(64%, 260px);
-    margin: 8% 0;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

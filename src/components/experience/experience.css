@@ -46,13 +46,13 @@
 }
 .xp-role {
   font-weight: 700;
-  color: #fff;
+  color: var(--ink);
 }
 .xp-from {
   color: oklch(55.6% 0 0);
 }
 .xp-to {
-  color: var(--pc-text);
+  color: var(--warm-hi);
 }
 
 /* the meter as a comet: a tail that brightens toward its head, with a tick where it started */
@@ -80,7 +80,7 @@
   bottom: 0;
   width: var(--to);
   border-radius: 999px;
-  background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.35) 50%, #fff);
+  background: linear-gradient(to right, rgba(255, 201, 138, 0), rgba(255, 201, 138, 0.35) 60%, var(--warm-hi));
   transform-origin: left center;
   transform: scaleX(0);
   transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
@@ -92,8 +92,8 @@
   height: 14px;
   margin: -7px 0 0 -7px;
   border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 0 14px 4px rgba(255, 255, 255, 0.35);
+  background: #fff4dc;
+  box-shadow: 0 0 20px 7px rgba(255, 214, 150, 0.55);
   opacity: 0;
   transition: opacity 0.4s ease 1.2s;
 }
