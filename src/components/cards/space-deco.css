@@ -1,0 +1,77 @@
+/* Space art in a card's bottom-left corner: behind the words, part of it off the card's edge. */
+
+.sd {
+  display: block;
+  line-height: 0;
+}
+.sd-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.sd[data-kind="planet"] {
+  width: 108px;
+  animation: sd-bob 9s ease-in-out infinite;
+}
+.sd[data-kind="galaxy"] {
+  width: 124px;
+}
+.sd[data-kind="comet"] {
+  width: 132px;
+}
+
+@keyframes sd-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(3deg);
+  }
+}
+
+.sd-spin {
+  transform-box: view-box;
+  transform-origin: 60px 60px;
+  animation: sd-spin 60s linear infinite;
+}
+@keyframes sd-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.sd-glide {
+  animation: sd-glide 7s ease-in-out infinite;
+}
+@keyframes sd-glide {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(4px, -3px);
+  }
+}
+.sd-twinkle {
+  animation: sd-twinkle 3.2s ease-in-out infinite;
+}
+@keyframes sd-twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sd,
+  .sd-spin,
+  .sd-glide,
+  .sd-twinkle {
+    animation: none;
+  }
+}

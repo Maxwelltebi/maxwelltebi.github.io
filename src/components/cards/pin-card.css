@@ -46,6 +46,8 @@
   min-height: 280px;
   overflow: hidden;
   border-radius: 40px;
+  /* its own layer, so corner art can sit behind the words but in front of the gradient */
+  isolation: isolate;
   background:
     radial-gradient(70% 55% at 100% 0%, rgba(255, 196, 128, 0.07), transparent 70%),
     linear-gradient(165deg, #2c3860 0%, #1d2747 38%, #141c36 72%, #0f162b 100%);
@@ -120,6 +122,23 @@
   }
   .pc:hover .pc-corner svg {
     transform: rotate(90deg);
+  }
+}
+
+/* ---------- corner art (a planet, a galaxy, a comet), behind everything ---------- */
+
+.pc-deco {
+  position: absolute;
+  left: -14px;
+  bottom: -16px;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.92;
+  transition: transform 0.6s var(--pc-ease-out);
+}
+@media (hover: hover) {
+  .pc:hover .pc-deco {
+    transform: translate(4px, -4px);
   }
 }
 

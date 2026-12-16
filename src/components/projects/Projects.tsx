@@ -8,14 +8,18 @@ import { work, type Project } from "@/config/work";
 import { RevealScope } from "@/components/RevealScope";
 import { RevealFallback, SectionHeader } from "@/components/SectionHeader";
 import { PinCard } from "@/components/cards/PinCard";
+import { SpaceDeco, type SpaceKind } from "@/components/cards/SpaceDeco";
 import "./projects.css";
 
 /**
  * Projects: Monochrome cards laid out and linked as the "how it works" board: the same positions and ±8°
  * tilts, and the same marching dashed path behind them (from 768px up). One card is open at a time: it
  * straightens, widens about its centre and unfolds the screenshot, numbers, details and links. The board
- * grows to hold it. Escape closes it.
+ * grows to hold it. Escape closes it. Each card carries a small piece of sky in its corner: a planet, a
+ * galaxy, a comet.
  */
+
+const SKY: SpaceKind[] = ["planet", "galaxy", "comet"];
 
 /** The board's card positions: top in px, and either `left` or `right` in % of the board; tilt in degrees. */
 const POSITIONS: { top: number; left?: number; right?: number; rotate: number }[] = [
@@ -133,6 +137,7 @@ export default function Projects() {
                 open={open === i}
                 onToggle={() => setOpen(open === i ? null : i)}
                 reveal={0.1 + i * 0.12}
+                deco={<SpaceDeco kind={SKY[i % SKY.length]} uid={`sky-${p.id}`} />}
                 number={
                   <>
                     {String(i + 1).padStart(2, "0")} / {total}

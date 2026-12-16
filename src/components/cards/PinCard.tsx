@@ -36,6 +36,7 @@ export function PinCard({
   style,
   headingLevel = 3,
   reveal,
+  deco,
 }: {
   /** A short label above the title: "01", "4.0 GPA". */
   number: ReactNode;
@@ -50,6 +51,8 @@ export function PinCard({
   headingLevel?: 2 | 3;
   /** Delay (s) for the section's scroll reveal; omit for no reveal. */
   reveal?: number;
+  /** Decorative art for the bottom-left corner, behind the words (Projects puts a planet, galaxy or comet there). */
+  deco?: ReactNode;
 }) {
   const [own, setOwn] = useState(false);
   const open = openProp ?? own;
@@ -67,6 +70,11 @@ export function PinCard({
       >
         <div className="pc-frame">
           <div className="pc-panel">
+            {deco ? (
+              <div className="pc-deco" aria-hidden="true">
+                {deco}
+              </div>
+            ) : null}
             <div className="pc-corner" aria-hidden="true">
               <i />
               <i />

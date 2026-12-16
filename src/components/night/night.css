@@ -6,7 +6,8 @@
   isolation: isolate;
   /* the cloud bank is wider than the page; clip, not hidden, so nothing inside becomes a scroll container */
   overflow-x: clip;
-  background: linear-gradient(to bottom, #0a0f1d 0, #0c1428 38%, #111a36 72%, #1a1f44 100%);
+  /* starts on exactly the colour of the hero's darkened bottom edge, so there is no line between them */
+  background: linear-gradient(to bottom, #090c17 0, #0b1120 240px, #0c1428 38%, #111a36 72%, #1a1f44 100%);
 }
 .nb > .sx {
   z-index: 1;
@@ -17,10 +18,13 @@
   position: absolute;
   left: -10%;
   right: -10%;
-  top: -40px;
-  height: 420px;
+  top: 0;
+  height: 460px;
   pointer-events: none;
   filter: blur(22px);
+  /* fades in from nothing at the top edge, so the bank never starts in a straight line */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 240px);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 240px);
   animation: nb-drift 40s ease-in-out infinite;
 }
 .nb-clouds i {
