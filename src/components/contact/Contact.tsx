@@ -8,9 +8,8 @@ import "./contact.css";
 
 /**
  * Contact: the night's last scene. The invitation and the ways to reach me on the left; on the right the
- * portrait in an arched window, lit from one side by the same warm light as the hero's laptop. The portrait is
- * printed in grains of dust (Grain Dissolve): they gather on arrival, blow away from the pointer and drift
- * back, and a click sends a shockwave through them.
+ * portrait, printed in grains of dust (Grain Dissolve) floating free on the night, with no frame: they gather
+ * on arrival, blow away from the pointer and drift back, and a click sends a shockwave through them.
  */
 
 const d = (s: number) => ({ "--d": `${s}s` }) as CSSProperties;
@@ -49,10 +48,12 @@ export default function Contact() {
         </div>
 
         <figure className="ct-portrait" data-reveal style={d(0.14)}>
-          <div className="ct-arch">
-            {/* the face sits a little above the middle of the photo */}
-            <GrainDissolve src={c.portrait} alt={c.portraitAlt} focus={[0.5, 0.42]} />
-            <span className="ct-rim" aria-hidden="true" />
+          <div className="ct-float">
+            {/* the grains get room past the portrait's edges, so blown dust drifts freely instead of being cut off */}
+            <div className="ct-grain">
+              {/* the face sits a little above the middle of the photo */}
+              <GrainDissolve src={c.portrait} alt={c.portraitAlt} focus={[0.5, 0.42]} />
+            </div>
           </div>
           <figcaption className="ct-caption">
             <span>{site.name}</span>
