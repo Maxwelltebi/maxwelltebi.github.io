@@ -6,9 +6,22 @@
   min-height: max(760px, 100svh);
   padding-top: clamp(96px, 12vw, 180px);
   padding-bottom: clamp(96px, 12vw, 190px);
-  background:
-    radial-gradient(50% 50% at 78% 45%, rgba(255, 196, 128, 0.08), transparent 70%),
-    linear-gradient(to bottom, #1a1f44 0, #2e2b52 45%, #4a3a5e 80%, #5e4264 100%);
+  /* deep night behind the dust portrait, so its grains stand out; then, only in the last quarter, the sky
+     warms toward the dawn in the footer */
+  background: linear-gradient(
+    to bottom,
+    #10152c 0,
+    #0a0e1f 22%,
+    #080b19 58%,
+    #141631 74%,
+    #2c2549 86%,
+    #4a3a5e 94%,
+    #5e4264 100%
+  );
+}
+/* quieter clouds here: still the same sea, but they no longer compete with the portrait */
+.ct > .cf {
+  opacity: 0.34;
 }
 /* the sun's glow, still below the horizon. It fades out before the section's edge, so the footer meets it cleanly */
 .ct-horizon {
@@ -16,9 +29,10 @@
   left: 15%;
   right: 15%;
   bottom: 0;
-  height: 75%;
+  height: 48%;
   pointer-events: none;
-  background: radial-gradient(closest-side at 50% 62%, rgba(255, 190, 130, 0.3), rgba(255, 150, 110, 0.1) 55%, rgba(255, 140, 100, 0));
+  /* low, under the portrait: the day coming, not a light behind the face */
+  background: radial-gradient(closest-side at 50% 72%, rgba(255, 190, 130, 0.26), rgba(255, 150, 110, 0.08) 55%, rgba(255, 140, 100, 0));
   animation: ct-rise 14s ease-in-out infinite;
 }
 @keyframes ct-rise {
@@ -54,7 +68,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(ellipse 46% 50% at 50% 54%, rgba(30, 32, 70, 0.6), rgba(30, 32, 70, 0) 74%);
+  background: radial-gradient(ellipse 40% 34% at 50% 50%, rgba(6, 8, 18, 0.42), rgba(6, 8, 18, 0) 74%);
 }
 .ct-center {
   display: flex;

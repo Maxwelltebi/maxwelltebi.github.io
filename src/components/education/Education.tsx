@@ -2,10 +2,12 @@ import { education } from "@/config/education";
 import { RevealScope } from "@/components/RevealScope";
 import { RevealFallback, SectionHeader } from "@/components/SectionHeader";
 import { PinCard } from "@/components/cards/PinCard";
+import { SpaceDeco } from "@/components/cards/SpaceDeco";
 import "./education.css";
 
 /**
  * Education: one wide Monochrome card. Closed, the school, degree and GPA; open, honors, leadership and coursework.
+ * In its corner, a planet with a little moon going round it.
  */
 
 export default function Education() {
@@ -18,6 +20,7 @@ export default function Education() {
 
         <PinCard
           reveal={0.1}
+          deco={<SpaceDeco kind="orbit" uid="sky-school" />}
           number={`${s.when} · ${s.where}`}
           title={s.name}
           desc={

@@ -1,5 +1,5 @@
 /* The night behind the card sections. Its top matches the hero's darkened bottom edge; its bottom matches
-   the top of Contact, so there are no seams. */
+   the top of Contact (#10152c), so there are no seams. */
 
 .nb {
   position: relative;
@@ -7,7 +7,7 @@
   /* the cloud bank is wider than the page; clip, not hidden, so nothing inside becomes a scroll container */
   overflow-x: clip;
   /* starts on exactly the colour of the hero's darkened bottom edge, so there is no line between them */
-  background: linear-gradient(to bottom, #090c17 0, #0b1120 240px, #0c1428 38%, #111a36 72%, #1a1f44 100%);
+  background: linear-gradient(to bottom, #090c17 0, #0b1120 240px, #0c1428 38%, #0f172f 72%, #10152c 100%);
 }
 .nb > .sx {
   z-index: 1;

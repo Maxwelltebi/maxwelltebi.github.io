@@ -3,13 +3,17 @@ import { experience } from "@/config/experience";
 import { RevealScope } from "@/components/RevealScope";
 import { RevealFallback, SectionHeader } from "@/components/SectionHeader";
 import { PinCard } from "@/components/cards/PinCard";
+import { SpaceDeco, type SpaceKind } from "@/components/cards/SpaceDeco";
 import "./experience.css";
 
 /**
  * Experience: one Monochrome card per role, side by side, their corner stars joined by the same marching
  * dashed line as the projects. Closed, a card says who, when and what; open, it shows the headline result
- * (as a meter where it is a percentage), the numbers, what I did and the stack.
+ * (as a meter where it is a percentage), the numbers, what I did and the stack. Each card carries a piece of
+ * sky in its corner: a crescent moon, a constellation.
  */
+
+const SKY: SpaceKind[] = ["moon", "constellation"];
 
 export default function Experience() {
   return (
@@ -26,6 +30,7 @@ export default function Experience() {
             <PinCard
               key={j.id}
               reveal={0.1 + i * 0.12}
+              deco={<SpaceDeco kind={SKY[i % SKY.length]} uid={`sky-${j.id}`} />}
               number={`${j.when} · ${j.where}`}
               title={j.org}
               desc={

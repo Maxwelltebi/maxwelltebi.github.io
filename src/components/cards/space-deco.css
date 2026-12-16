@@ -67,11 +67,60 @@
   }
 }
 
+.sd[data-kind="moon"] {
+  width: 104px;
+  transform-origin: 50% 60%;
+  animation: sd-sway 10s ease-in-out infinite;
+}
+.sd[data-kind="constellation"] {
+  width: 130px;
+}
+.sd[data-kind="orbit"] {
+  width: 112px;
+}
+@keyframes sd-sway {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+.sd-march {
+  animation: sd-march 6s linear infinite;
+}
+@keyframes sd-march {
+  to {
+    stroke-dashoffset: -42;
+  }
+}
+
+/* the little moon follows the orbit's path */
+.sd-orbiter {
+  offset-rotate: 0deg;
+  animation: sd-orbit 12s linear infinite;
+}
+@keyframes sd-orbit {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    offset-distance: 100%;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .sd,
   .sd-spin,
   .sd-glide,
-  .sd-twinkle {
+  .sd-twinkle,
+  .sd-march {
     animation: none;
+  }
+  .sd-orbiter {
+    animation: none;
+    offset-distance: 12%;
   }
 }
