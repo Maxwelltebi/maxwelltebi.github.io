@@ -1,0 +1,109 @@
+/* The night behind the card sections. Its top matches the hero's darkened bottom edge; its bottom matches
+   the top of Contact, so there are no seams. */
+
+.nb {
+  position: relative;
+  isolation: isolate;
+  /* the cloud bank is wider than the page; clip, not hidden, so nothing inside becomes a scroll container */
+  overflow-x: clip;
+  background: linear-gradient(to bottom, #0a0f1d 0, #0c1428 38%, #111a36 72%, #1a1f44 100%);
+}
+.nb > .sx {
+  z-index: 1;
+}
+
+/* the cloud deck: the hero's cloud sea, seen from just below */
+.nb-clouds {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  top: -40px;
+  height: 420px;
+  pointer-events: none;
+  filter: blur(22px);
+  animation: nb-drift 40s ease-in-out infinite;
+}
+.nb-clouds i {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+}
+.nb-clouds i:nth-child(1) {
+  left: 0;
+  top: 40px;
+  width: 55%;
+  height: 220px;
+  background: radial-gradient(closest-side, rgba(120, 138, 190, 0.32), rgba(120, 138, 190, 0));
+}
+.nb-clouds i:nth-child(2) {
+  left: 30%;
+  top: 0;
+  width: 60%;
+  height: 240px;
+  background: radial-gradient(closest-side, rgba(150, 165, 215, 0.28), rgba(150, 165, 215, 0));
+}
+.nb-clouds i:nth-child(3) {
+  right: 0;
+  top: 70px;
+  width: 50%;
+  height: 220px;
+  background: radial-gradient(closest-side, rgba(110, 125, 180, 0.3), rgba(110, 125, 180, 0));
+}
+@keyframes nb-drift {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(-4%);
+  }
+}
+
+.nb-stars {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 360px;
+  bottom: 0;
+  pointer-events: none;
+  opacity: 0.7;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 240px);
+  mask-image: linear-gradient(to bottom, transparent, #000 240px);
+  background-size: 520px 520px;
+  background-image:
+    radial-gradient(1px 1px at 12% 9%, rgba(239, 231, 216, 0.75), transparent 60%),
+    radial-gradient(1px 1px at 37% 24%, rgba(239, 231, 216, 0.5), transparent 60%),
+    radial-gradient(1.4px 1.4px at 61% 6%, rgba(239, 231, 216, 0.85), transparent 60%),
+    radial-gradient(1px 1px at 83% 31%, rgba(239, 231, 216, 0.45), transparent 60%),
+    radial-gradient(1px 1px at 7% 52%, rgba(239, 231, 216, 0.4), transparent 60%),
+    radial-gradient(1.2px 1.2px at 48% 61%, rgba(239, 231, 216, 0.55), transparent 60%),
+    radial-gradient(1px 1px at 92% 70%, rgba(239, 231, 216, 0.4), transparent 60%),
+    radial-gradient(1px 1px at 26% 86%, rgba(239, 231, 216, 0.35), transparent 60%),
+    radial-gradient(1px 1px at 70% 93%, rgba(239, 231, 216, 0.4), transparent 60%);
+}
+.nb-twinkle {
+  background-size: 730px 610px;
+  background-image:
+    radial-gradient(1.6px 1.6px at 18% 14%, rgba(255, 244, 220, 0.9), transparent 60%),
+    radial-gradient(1.2px 1.2px at 55% 38%, rgba(239, 231, 216, 0.8), transparent 60%),
+    radial-gradient(1.6px 1.6px at 88% 12%, rgba(255, 244, 220, 0.85), transparent 60%),
+    radial-gradient(1.2px 1.2px at 33% 72%, rgba(239, 231, 216, 0.75), transparent 60%),
+    radial-gradient(1.6px 1.6px at 76% 81%, rgba(255, 244, 220, 0.8), transparent 60%);
+  animation: nb-twinkle 6s ease-in-out infinite;
+}
+@keyframes nb-twinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nb-clouds,
+  .nb-twinkle {
+    animation: none;
+  }
+}

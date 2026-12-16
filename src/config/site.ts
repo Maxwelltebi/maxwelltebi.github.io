@@ -15,9 +15,9 @@ export const site = {
   resumePdf: "/resume/Maxwell_Tebi_Resume.pdf",
 
   nav: [
-    { label: "Work", href: "#work" },
+    { label: "Projects", href: "#work" },
     { label: "Experience", href: "#experience" },
-    { label: "Research", href: "#research" },
+    { label: "Education", href: "#education" },
     { label: "Contact", href: "#contact" },
   ],
 
@@ -52,5 +52,6 @@ export const site = {
 /**
  * The two painted layers of the hero's night scene, both 1536 x 1024: sky.webp (sky, moon and cloud sea) and
  * cliff.webp (the clifftop, transparent above the land). Original, painted in code by scripts/scene/.
+ * The footer shows the same two paintings again, at dawn.
  */
 export const SCENE_BASE = "/scene/";
