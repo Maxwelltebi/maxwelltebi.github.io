@@ -206,19 +206,6 @@
     linear-gradient(to bottom, #16213b, #0d1528 70%, #0a1020);
   box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.8);
 }
-.ct-arch img {
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  width: 108%;
-  height: auto;
-  max-width: none;
-  transform: translateX(-50%);
-  filter: contrast(1.05) brightness(0.96);
-  /* the photo's shoulders end at its edges: fade them into the night */
-  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 14%, #000 86%, transparent 100%);
-  mask-image: linear-gradient(to right, transparent 0, #000 14%, #000 86%, transparent 100%);
-}
 .ct-rim {
   /* warm light falling on one side, like the laptop's glow */
   position: absolute;

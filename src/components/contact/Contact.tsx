@@ -3,11 +3,14 @@ import { site } from "@/config/site";
 import { RevealScope } from "@/components/RevealScope";
 import { RevealFallback } from "@/components/SectionHeader";
 import ContactActions from "./ContactActions";
+import { GrainDissolve } from "@/components/ui/grain-dissolve";
 import "./contact.css";
 
 /**
  * Contact: the night's last scene. The invitation and the ways to reach me on the left; on the right the
- * portrait in an arched window, lit from one side by the same warm light as the hero's laptop.
+ * portrait in an arched window, lit from one side by the same warm light as the hero's laptop. The portrait is
+ * printed in grains of dust (Grain Dissolve): they gather on arrival, blow away from the pointer and drift
+ * back, and a click sends a shockwave through them.
  */
 
 const d = (s: number) => ({ "--d": `${s}s` }) as CSSProperties;
@@ -47,8 +50,8 @@ export default function Contact() {
 
         <figure className="ct-portrait" data-reveal style={d(0.14)}>
           <div className="ct-arch">
-            {/* eslint-disable-next-line @next/next/no-img-element -- static export, already sized */}
-            <img src={c.portrait} alt={c.portraitAlt} width={960} height={1280} loading="lazy" decoding="async" />
+            {/* the face sits a little above the middle of the photo */}
+            <GrainDissolve src={c.portrait} alt={c.portraitAlt} focus={[0.5, 0.42]} />
             <span className="ct-rim" aria-hidden="true" />
           </div>
           <figcaption className="ct-caption">
