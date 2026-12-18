@@ -33,6 +33,7 @@ export default function Experience() {
               deco={<SpaceDeco kind={SKY[i % SKY.length]} uid={`sky-${j.id}`} />}
               number={`${j.when} · ${j.where}`}
               title={j.org}
+              headline={j.headline}
               desc={
                 <>
                   <p className="xp-role">{j.role}</p>

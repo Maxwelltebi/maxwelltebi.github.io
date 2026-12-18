@@ -18,6 +18,8 @@ export interface Project {
   kind: string;
   title: string;
   summary: string;
+  /** The one number a closed card shows. Defaults to the first metric. */
+  headline?: Metric;
   metrics: Metric[];
   points: string[];
   stack: string[];
@@ -95,6 +97,7 @@ export const work = {
       title: "Piranha",
       summary:
         "Uber's Rust engine for automated refactoring. I added Method, Class and File scopes to unblock TypeScript refactoring rules (issue #784).",
+      headline: { value: "3", label: "new rule scopes" },
       metrics: [],
       points: [
         "Fixed a quoting bug that broke TypeScript and Java refactors.",

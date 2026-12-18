@@ -29,6 +29,7 @@ export function PinCard({
   number,
   title,
   desc,
+  headline,
   children,
   open: openProp,
   onToggle,
@@ -43,6 +44,8 @@ export function PinCard({
   title: string;
   /** The lines under the title. Phrasing content or paragraphs. */
   desc: ReactNode;
+  /** The one number a closed card leads with, so it reads at a glance without opening. */
+  headline?: { value: string; label: string };
   children: ReactNode;
   open?: boolean;
   onToggle?: () => void;
@@ -89,6 +92,11 @@ export function PinCard({
               <p className="pc-num">{number}</p>
               <H className="pc-title">{title}</H>
               <div className="pc-desc">{desc}</div>
+              {headline ? (
+                <p className="pc-headline">
+                  <strong>{headline.value}</strong> <span>{headline.label}</span>
+                </p>
+              ) : null}
             </div>
 
             <div id={panelId} className="pc-more" inert={!open}>

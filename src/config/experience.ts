@@ -13,6 +13,8 @@ export interface Job {
   role: string;
   /** One or two sentences, shown on the closed card. */
   lede: string;
+  /** The one number the closed card shows. */
+  headline: { value: string; label: string };
   /** The headline result, shown as before → after when the card opens. `bar` draws it as a 0-100% meter. */
   meter: { label: string; from: string; to: string; note?: string; bar?: { from: number; to: number } };
   metrics: { value: string; label: string }[];
@@ -33,6 +35,7 @@ export const experience = {
       org: "Chronosphere",
       role: "Software Engineer Intern",
       lede: "I built the testing system for Chronosphere's AI agent. Three teams required every change to the agent to pass it before merging.",
+      headline: { value: "38% → 93%", label: "root-cause accuracy" },
       meter: {
         label: "Root-cause accuracy",
         from: "38%",
@@ -55,6 +58,7 @@ export const experience = {
       org: "CRA UR2PhD",
       role: research.role,
       lede: `${research.title}, so real students aren't accused of cheating on a guess. ${research.status}.`,
+      headline: research.metrics[0],
       meter: {
         label: "Accuracy (macro-F1) from combining 4 detectors",
         from: research.metrics[1].from ?? "",

@@ -145,6 +145,7 @@ export default function Projects() {
                 }
                 title={p.title}
                 desc={<p>{p.kind}</p>}
+                headline={p.headline ?? p.metrics[0]}
               >
                 <Visual p={p} />
                 <p className="pc-text">{p.summary}</p>

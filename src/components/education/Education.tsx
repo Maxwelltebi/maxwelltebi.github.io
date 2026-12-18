@@ -23,6 +23,7 @@ export default function Education() {
           deco={<SpaceDeco kind="orbit" uid="sky-school" />}
           number={`${s.when} · ${s.where}`}
           title={s.name}
+          headline={s.headline}
           desc={
             <p>
               {s.degree} · {s.gpa} GPA

@@ -178,6 +178,29 @@
   margin-top: 8px;
 }
 
+/* the headline number: warm, big enough to catch a skimming eye */
+.pc-headline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  margin: 14px 0 0;
+  padding-right: 8px;
+}
+.pc-headline strong {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--warm-hi);
+  white-space: nowrap;
+}
+.pc-headline span {
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--pc-soft);
+}
+
 /* ---------- the part that opens ---------- */
 
 .pc-more {
